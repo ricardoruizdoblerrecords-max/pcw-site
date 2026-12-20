@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project | Precision Construction West</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main id="project"></main>
+
+<div class="lightbox"><button aria-label="Close">×</button><img alt=""></div>
+
+<script src="projects.js"></script>
+<script src="components.js"></script>
+<script>
+(() => {
+  const CATS = { "custom-homes": "Custom Homes", remodels: "Remodels", commercial: "Commercial" };
+  const slug = new URLSearchParams(location.search).get("p");
+  let idx = PROJECTS.findIndex(p => p.slug === slug);
+  if (idx < 0) idx = 0;
+  const p = PROJECTS[idx], prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length], next = PROJECTS[(idx + 1) % PROJECTS.length];
+  document.title = `${p.title} | Precision Construction West`;
+  const fact = (l, v) => v ? `<div class="fact"><small>${l}</small><strong>${v}</strong></div>` : "";
+  const partner = (l, v) => v ? `<div class="partner"><small>${l}</small><p>${v}</p></div>` : "";
+  const gallery = p.images.slice(1);
+  document.getElementById("project").innerHTML = `
+  <section class="page-hero project-hero">
+    <div class="bg"><img src="${p.images[0]}" alt="${p.title}"></div>
+    <div class="wrap">
+      <a class="back" href="portfolio.html">← Portfolio</a>
+      <span class="eyebrow light">${CATS[p.cat] || "Project"}</span>
+      <h1>${p.title}</h1>
+    </div>
+  </section>
+  <section class="section" style="padding-top:70px">
+    <div class="wrap">
+      <div class="facts reveal">${fact("Location", p.location)}${fact("Project Type", p.type)}${fact("Project Size", p.size)}</div>
+      <div class="detail-grid">
+        <div class="reveal left">
+          <span class="eyebrow">Project Summary</span>
+          ${p.summary.map(t => `<p class="lead-p">${t}</p>`).join("")}
+        </div>
+        <aside class="reveal right">
+          ${p.features.length ? `<div class="card-soft"><h3>Key Features</h3><ul class="checklist">${p.features.map(f => `<li>${f}</li>`).join("")}</ul></div>` : ""}
+          ${(p.architect || p.designer || p.partners || p.managers) ? `<div class="card-soft"><h3>Project Partners</h3>${partner("Architect", p.architect)}${partner("Designer", p.designer)}${partner("Other Partners", p.partners)}${partner("Project Manager", p.managers)}</div>` : ""}
+        </aside>
+      </div>
+      ${gallery.length ? `<div class="gallery">${gallery.map((src, i) => `<figure class="reveal g${i % 5}"><img src="${src}" alt="${p.title} – photo ${i + 2}" loading="lazy"></figure>`).join("")}</div>` : ""}
+      <div class="proj-nav reveal">
+        <a href="project.html?p=${prev.slug}"><small>← Previous</small><strong>${prev.title}</strong></a>
+        <a href="project.html?p=${next.slug}"><small>Next →</small><strong>${next.title}</strong></a>
+      </div>
+    </div>
+  </section>
+  <section class="cta"><div class="wrap"><h2 class="h2">Have a project in mind?</h2><p>Let’s build something exceptional together.</p><a class="btn btn-primary" href="contact.html">Get in touch</a></div></section>`;
+})();
+</script>
+<script src="main.js"></script>
+<script>
+(() => {
+  const lb = $(".lightbox");
+  $$(".gallery img, .project-hero .bg img").forEach(i => { i.style.cursor = "zoom-in"; i.addEventListener("click", () => { $("img", lb).src = i.src; lb.classList.add("open"); }); });
+  lb.addEventListener("click", e => { if (e.target !== $("img", lb)) lb.classList.remove("open"); });
+  addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+})();
+</script>
+</body>
+</html>

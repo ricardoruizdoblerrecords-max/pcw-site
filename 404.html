@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (location.protocol.startsWith("http")) document.write('<base href="' + (location.hostname.endsWith("github.io") ? "/" + location.pathname.split("/")[1] + "/" : "/") + '">');</script>
+<title>404 – Under Construction | Precision Construction West</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+.e404 { position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center; color: #fff; overflow: hidden; padding: 150px 24px 90px;
+  background: radial-gradient(circle at 50% 30%, #2c5a3a, var(--green-night) 70%); }
+.e404::before, .e404::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.05); animation: float 9s ease-in-out infinite; }
+.e404::before { width: 420px; height: 420px; left: -120px; top: -100px; }
+.e404::after { width: 320px; height: 320px; right: -80px; bottom: -100px; animation-delay: -4s; }
+.e404 .in { position: relative; z-index: 1; max-width: 760px; }
+.frame { width: min(560px, 90%); margin: 0 auto 10px; display: block; overflow: visible; }
+.frame .stud { fill: #d9a35f; stroke: #8b5a22; stroke-width: 2; transform-box: fill-box; transform-origin: bottom; animation: build .9s var(--ease) both; }
+.frame .plate { fill: #c4893f; stroke: #8b5a22; stroke-width: 2; transform-box: fill-box; transform-origin: left; animation: plate 1s var(--ease) both; }
+.frame .brace { stroke: #e8bb7c; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 1.4s 1.9s ease forwards; }
+.frame text { font-family: inherit; font-weight: 700; font-size: 120px; fill: rgba(255,255,255,.92); }
+.frame .hammer { transform-box: fill-box; transform-origin: 90% 90%; animation: hit 1s 2.4s ease-in-out infinite; }
+.e404 h1 { font-size: clamp(32px, 5vw, 58px); margin-top: 10px; }
+.e404 p { margin: 18px auto 34px; max-width: 560px; font-size: 19px; color: rgba(255,255,255,.85); }
+.e404 .acts { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.tape { position: absolute; left: -5%; right: -5%; height: 34px; background: repeating-linear-gradient(-45deg, #f4c430 0 28px, #1b1b1b 28px 56px); transform: rotate(-2deg); opacity: .95; z-index: 1; }
+.tape.t { top: 92px; } .tape.b { bottom: 30px; transform: rotate(1.5deg); }
+@keyframes build { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes plate { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes hit { 0%, 100% { transform: rotate(-20deg); } 45% { transform: rotate(18deg); } 55% { transform: rotate(18deg); } }
+</style>
+</head>
+<body>
+
+<section class="e404">
+  <div class="tape t"></div><div class="tape b"></div>
+  <div class="in">
+    <svg class="frame" viewBox="0 0 560 300" role="img" aria-label="404 – wall framing under construction">
+      <text x="0" y="150" textLength="150" lengthAdjust="spacingAndGlyphs">4</text>
+      <g transform="translate(180 10)">
+        <rect class="plate" x="0" y="262" width="200" height="22" rx="8"/>
+        <rect class="stud" x="8" y="22" width="22" height="240" rx="6" style="animation-delay:.2s"/>
+        <rect class="stud" x="52" y="22" width="22" height="240" rx="6" style="animation-delay:.4s"/>
+        <rect class="stud" x="96" y="22" width="22" height="240" rx="6" style="animation-delay:.6s"/>
+        <rect class="stud" x="140" y="22" width="22" height="240" rx="6" style="animation-delay:.8s"/>
+        <rect class="stud" x="170" y="22" width="22" height="240" rx="6" style="animation-delay:1s"/>
+        <rect class="plate" x="0" y="0" width="200" height="22" rx="8" style="animation-delay:1.3s"/>
+        <line class="brace" x1="20" y1="250" x2="180" y2="30"/>
+      </g>
+      <text x="410" y="150" textLength="150" lengthAdjust="spacingAndGlyphs">4</text>
+      <g class="hammer" transform="translate(440 190)">
+        <rect x="-8" y="0" width="16" height="90" rx="8" fill="#8b5a22"/>
+        <rect x="-34" y="-10" width="68" height="30" rx="10" fill="#cfd6d2" stroke="#7a847e" stroke-width="2"/>
+      </g>
+    </svg>
+    <h1>This wall hasn't been framed yet.</h1>
+    <p>The page you're looking for doesn't exist or is still under construction. Our crew is on it — meanwhile, let's get you back on solid ground.</p>
+    <div class="acts">
+      <a class="btn btn-primary" href="index.html">Back to Home</a>
+      <a class="btn btn-ghost" href="portfolio.html">See Our Projects</a>
+      <a class="btn btn-ghost" href="contact.html">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<script src="components.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

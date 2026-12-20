@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latest News | Precision Construction West</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section class="page-hero">
+  <div class="bg"><img src="assets/projects/timber-lodge.jpg" alt=""></div>
+  <div class="wrap">
+    <span class="eyebrow light">Blog</span>
+    <h1>Latest News</h1>
+  </div>
+</section>
+
+<section class="section" style="padding-top:80px">
+  <div class="wrap"><div class="posts" id="posts"></div></div>
+</section>
+
+<script src="posts.js"></script>
+<script src="components.js"></script>
+<script>
+const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+document.getElementById("posts").innerHTML = POSTS.map(p => `
+  <a class="post reveal" href="post.html?p=${p.slug}">
+    <div class="thumb"><img src="${p.image || 'assets/projects/exterior4.jpg'}" alt="" loading="lazy"></div>
+    <div class="meta"><span class="tag">${p.cat}</span><span>${fmt(p.date)}</span></div>
+    <h3>${p.title}</h3>
+    <p>${p.excerpt}</p>
+    <span class="more">Read more ${arrow}</span>
+  </a>`).join("");
+</script>
+<script src="main.js"></script>
+</body>
+</html>
