@@ -97,3 +97,33 @@ select * from (values
   ('Tracy Hoff', 'Controller', 'With 19 years at PCW, Tracy Hoff is an integral part of our team, bringing over 30 years of financial management experience and an MBA to her role. Known for her expertise in forecasting and cash management, Tracy ensures smooth project operations from budgeting to final financial closeout. Outside of work, she and her husband enjoy travel, camping, boating, and have even built three homes in the Vail Valley as their own general contractors. Tracy is a valued member of the PCW team.', 'assets/logo.png', 8)
 ) as v(name, role, bio, photo, sort)
 where not exists (select 1 from team_members);
+
+-- ===== Admin user management (callable only by logged-in admins) =====
+create or replace function admin_list_users() returns table(id uuid, email text, created_at timestamptz, last_sign_in_at timestamptz)
+language sql security definer set search_path = public, auth as $$
+  select u.id, u.email::text, u.created_at, u.last_sign_in_at from auth.users u order by u.created_at;
+$$;
+create or replace function admin_create_user(p_email text, p_password text) returns uuid
+language plpgsql security definer set search_path = public, auth, extensions as $$
+declare uid uuid := gen_random_uuid(); em text := lower(trim(p_email));
+begin
+  if auth.uid() is null then raise exception 'not allowed'; end if;
+  if length(p_password) < 8 then raise exception 'Password must be at least 8 characters'; end if;
+  if exists (select 1 from auth.users where lower(email) = em) then raise exception 'That email already exists'; end if;
+  insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
+    confirmation_token, recovery_token, email_change_token_new, email_change, email_change_token_current, phone_change, phone_change_token, reauthentication_token)
+  values ('00000000-0000-0000-0000-000000000000', uid, 'authenticated', 'authenticated', em, crypt(p_password, gen_salt('bf')), now(),
+    '{"provider":"email","providers":["email"]}', '{}', now(), now(), '', '', '', '', '', '', '', '');
+  insert into auth.identities (id, user_id, provider_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
+  values (gen_random_uuid(), uid, uid::text, jsonb_build_object('sub', uid::text, 'email', em, 'email_verified', true), 'email', now(), now(), now());
+  return uid;
+end $$;
+create or replace function admin_delete_user(p_id uuid) returns void
+language plpgsql security definer set search_path = public, auth as $$
+begin
+  if auth.uid() is null then raise exception 'not allowed'; end if;
+  if p_id = auth.uid() then raise exception 'You cannot delete your own account'; end if;
+  delete from auth.users where id = p_id;
+end $$;
+revoke all on function admin_list_users(), admin_create_user(text, text), admin_delete_user(uuid) from public, anon;
+grant execute on function admin_list_users(), admin_create_user(text, text), admin_delete_user(uuid) to authenticated;

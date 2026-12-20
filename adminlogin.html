@@ -100,6 +100,7 @@ body.adm { background: #eef2ea; color: #14231a; min-height: 100vh; padding: 0; }
       <button data-t="projects">Projects</button>
       <button data-t="team">Team</button>
       <button data-t="hero">Home slider</button>
+      <button data-t="settings">Settings</button>
     </nav>
     <button class="a-btn ghost sm" id="logout">Sign out</button>
   </header>
@@ -165,7 +166,7 @@ async function refresh() {
 function go(t) {
   tab = t;
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
-  ({ requests: viewRequests, blog: viewBlog, projects: viewProjects, team: viewTeam, hero: viewHero })[t]();
+  ({ requests: viewRequests, blog: viewBlog, projects: viewProjects, team: viewTeam, hero: viewHero, settings: viewSettings })[t]();
   scrollTo(0, 0);
 }
 
@@ -198,22 +199,88 @@ const pickFiles = (multiple = false) => new Promise(res => {
 });
 
 // ---------- requests ----------
+const reqDate = r => new Date(r.created_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
 function viewRequests() {
   const v = $("#view");
   v.innerHTML = `<div class="a-head"><h2>Requests</h2></div>` + (requests.length ? requests.map(r => `
-    <div class="a-card req ${r.read ? "" : "unread"}" data-id="${r.id}">
+    <div class="a-card req ${r.read ? "" : "unread"}" data-id="${r.id}" style="cursor:pointer">
       <div class="a-row"><div class="grow"><strong>${esc(r.name)} ${r.read ? "" : '<span class="pill">New</span>'}</strong>
-        <small>${new Date(r.created_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}${r.project_type ? " · " + esc(r.project_type) : ""}</small></div>
-        <div class="a-acts"><button class="a-btn ghost sm" data-a="read">${r.read ? "Mark unread" : "Mark read"}</button><button class="a-btn danger sm" data-a="del">Delete</button></div></div>
-      <div class="msg">${esc(r.message)}</div>
-      <div><a href="mailto:${esc(r.email)}">${esc(r.email)}</a>${r.phone ? ` &nbsp;·&nbsp; <a href="tel:${esc(r.phone)}">${esc(r.phone)}</a>` : ""}</div>
+        <small>${reqDate(r)}${r.project_type ? " · " + esc(r.project_type) : ""} · ${esc(r.email)}</small></div>
+        <div class="a-acts"><button class="a-btn ghost sm" data-a="open">Open</button><button class="a-btn danger sm" data-a="del">Delete</button></div></div>
+      <div class="msg" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(r.message)}</div>
     </div>`).join("") : `<div class="a-card empty">No requests yet.</div>`);
   v.onclick = async e => {
-    const b = e.target.closest("[data-a]"); if (!b) return;
-    const id = b.closest("[data-id]").dataset.id, r = requests.find(x => x.id === id);
-    if (b.dataset.a === "read") await sb.from("requests").update({ read: !r.read }).eq("id", id);
-    if (b.dataset.a === "del") { if (!confirm("Delete this request?")) return; await sb.from("requests").delete().eq("id", id); }
-    await refresh(); viewRequests();
+    const card = e.target.closest("[data-id]"); if (!card) return;
+    const id = card.dataset.id, b = e.target.closest("[data-a]");
+    if (b && b.dataset.a === "del") {
+      if (!confirm("Delete this request?")) return;
+      await sb.from("requests").delete().eq("id", id); await refresh(); return viewRequests();
+    }
+    openRequest(id);
+  };
+}
+async function openRequest(id) {
+  const r = requests.find(x => x.id === id); if (!r) return;
+  if (!r.read) { await sb.from("requests").update({ read: true }).eq("id", id); r.read = true; await refresh(); }
+  const subj = encodeURIComponent("Re: your request to Precision Construction West");
+  $("#view").onclick = null;
+  $("#view").innerHTML = `<div class="a-head"><h2>Request from ${esc(r.name)}</h2><button class="a-btn ghost" id="back">← Back</button></div>
+  <div class="a-card" style="display:grid;gap:16px">
+    <div><small>Received</small><div>${reqDate(r)}</div></div>
+    <div class="two" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+      <div><small>Name</small><div>${esc(r.name)}</div></div>
+      <div><small>Email</small><div><a href="mailto:${esc(r.email)}?subject=${subj}">${esc(r.email)}</a></div></div>
+      <div><small>Phone</small><div>${r.phone ? `<a href="tel:${esc(r.phone)}">${esc(r.phone)}</a>` : "—"}</div></div>
+      <div><small>Project type</small><div>${esc(r.project_type || "—")}</div></div>
+    </div>
+    <div><small>Message</small><div style="white-space:pre-wrap;line-height:1.6;margin-top:4px">${esc(r.message)}</div></div>
+    <div class="a-row"><a class="a-btn" href="mailto:${esc(r.email)}?subject=${subj}" style="text-decoration:none">Reply by email</a>
+      <button class="a-btn ghost" id="unread">Mark unread</button><button class="a-btn danger" id="del">Delete</button></div>
+  </div>`;
+  $("#back").onclick = viewRequests;
+  $("#unread").onclick = async () => { await sb.from("requests").update({ read: false }).eq("id", id); await refresh(); viewRequests(); };
+  $("#del").onclick = async () => { if (!confirm("Delete this request?")) return; await sb.from("requests").delete().eq("id", id); await refresh(); viewRequests(); };
+}
+
+// ---------- settings (password & users) ----------
+async function viewSettings() {
+  const { data: { user } } = await sb.auth.getUser();
+  const { data: users, error } = await sb.rpc("admin_list_users");
+  $("#view").innerHTML = `<div class="a-head"><h2>Settings</h2></div>
+  <form class="a-form a-card" id="pwf"><h3 style="margin:0">Change my password</h3>
+    <small>Signed in as ${esc(user.email)}</small>
+    <div class="two"><label>New password<input class="a-in" type="password" name="p1" minlength="8" required autocomplete="new-password"></label>
+    <label>Repeat password<input class="a-in" type="password" name="p2" minlength="8" required autocomplete="new-password"></label></div>
+    <div class="a-row"><button class="a-btn" type="submit">Update password</button><span class="err" id="pwe"></span></div></form>
+  <div class="a-card"><h3 style="margin:0 0 14px">Admin users</h3>
+    ${error ? `<small>Could not load users. Run the latest supabase-setup.sql.</small>` : (users || []).map(u => `
+      <div class="a-row" data-id="${u.id}" style="padding:10px 0;border-top:1px solid #eef2ea"><div class="grow"><strong>${esc(u.email)}${u.id === user.id ? '<span class="pill">You</span>' : ""}</strong><small>Created ${fmt((u.created_at || "").slice(0, 10))}</small></div>
+      ${u.id === user.id ? "" : `<button class="a-btn danger sm" data-a="deluser">Remove</button>`}</div>`).join("")}
+  </div>
+  <form class="a-form a-card" id="uf"><h3 style="margin:0">Add admin user</h3>
+    <div class="two"><label>Email<input class="a-in" type="email" name="email" required autocomplete="off"></label>
+    <label>Password <small>(min. 8 characters)</small><input class="a-in" type="text" name="pw" minlength="8" required autocomplete="off"></label></div>
+    <div class="a-row"><button class="a-btn" type="submit">Add user</button><span class="err" id="ue"></span></div></form>`;
+  $("#pwf").onsubmit = async e => {
+    e.preventDefault(); const f = e.target;
+    if (f.p1.value !== f.p2.value) { $("#pwe").textContent = "Passwords do not match."; return; }
+    const { error } = await sb.auth.updateUser({ password: f.p1.value });
+    if (error) { $("#pwe").textContent = error.message; return; }
+    f.reset(); $("#pwe").textContent = ""; toast("Password updated");
+  };
+  $("#uf").onsubmit = async e => {
+    e.preventDefault(); const f = e.target;
+    const { error } = await sb.rpc("admin_create_user", { p_email: f.email.value, p_password: f.pw.value });
+    if (error) { $("#ue").textContent = error.message; return; }
+    toast("User added"); viewSettings();
+  };
+  $("#view").onclick = async e => {
+    const b = e.target.closest("[data-a=deluser]"); if (!b) return;
+    const row = b.closest("[data-id]");
+    if (!confirm("Remove this admin user? They will no longer be able to sign in.")) return;
+    const { error } = await sb.rpc("admin_delete_user", { p_id: row.dataset.id });
+    if (error) return toast(error.message, true);
+    toast("User removed"); viewSettings();
   };
 }
 
