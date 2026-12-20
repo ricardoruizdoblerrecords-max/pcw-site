@@ -2,19 +2,19 @@ const PROJECTS = [
   {
     "id": 4722,
     "slug": "custom-remodel-on-the-eagle-river",
-    "thumb": "assets/portfolio/DJI_20250929145856_0100_D.jpg",
+    "thumb": "assets/portfolio/DJI_20250929145856_0100_D.webp",
     "title": "Custom Remodel on the Eagle River",
     "cat": "custom-homes",
     "images": [
-      "assets/projects-detail/custom-remodel-on-the-eagle-river/0.jpg",
-      "assets/projects-detail/custom-remodel-on-the-eagle-river/1.jpg",
-      "assets/projects-detail/custom-remodel-on-the-eagle-river/2.jpg",
-      "assets/projects-detail/custom-remodel-on-the-eagle-river/3.jpg",
-      "assets/projects-detail/custom-remodel-on-the-eagle-river/4.jpg",
-      "assets/projects-detail/custom-remodel-on-the-eagle-river/5.jpg",
-      "assets/projects-detail/custom-remodel-on-the-eagle-river/6.jpg",
-      "assets/projects-detail/custom-remodel-on-the-eagle-river/7.jpg",
-      "assets/projects-detail/custom-remodel-on-the-eagle-river/8.jpg"
+      "assets/projects-detail/custom-remodel-on-the-eagle-river/0.webp",
+      "assets/projects-detail/custom-remodel-on-the-eagle-river/1.webp",
+      "assets/projects-detail/custom-remodel-on-the-eagle-river/2.webp",
+      "assets/projects-detail/custom-remodel-on-the-eagle-river/3.webp",
+      "assets/projects-detail/custom-remodel-on-the-eagle-river/4.webp",
+      "assets/projects-detail/custom-remodel-on-the-eagle-river/5.webp",
+      "assets/projects-detail/custom-remodel-on-the-eagle-river/6.webp",
+      "assets/projects-detail/custom-remodel-on-the-eagle-river/7.webp",
+      "assets/projects-detail/custom-remodel-on-the-eagle-river/8.webp"
     ],
     "location": "Avon, Colorado",
     "type": "Custom Remodel",
@@ -39,21 +39,21 @@ const PROJECTS = [
   {
     "id": 4657,
     "slug": "luxury-mountain-residence",
-    "thumb": "assets/portfolio/2B9A8998.jpg",
+    "thumb": "assets/portfolio/2B9A8998.webp",
     "title": "Luxury Mountain Residence",
     "cat": "custom-homes",
     "images": [
-      "assets/projects-detail/luxury-mountain-residence/0.jpg",
-      "assets/projects-detail/luxury-mountain-residence/1.jpg",
-      "assets/projects-detail/luxury-mountain-residence/2.jpg",
-      "assets/projects-detail/luxury-mountain-residence/3.jpg",
-      "assets/projects-detail/luxury-mountain-residence/4.jpg",
-      "assets/projects-detail/luxury-mountain-residence/5.jpg",
-      "assets/projects-detail/luxury-mountain-residence/6.jpg",
-      "assets/projects-detail/luxury-mountain-residence/7.jpg",
-      "assets/projects-detail/luxury-mountain-residence/8.jpg",
-      "assets/projects-detail/luxury-mountain-residence/9.jpg",
-      "assets/projects-detail/luxury-mountain-residence/10.jpg"
+      "assets/projects-detail/luxury-mountain-residence/0.webp",
+      "assets/projects-detail/luxury-mountain-residence/1.webp",
+      "assets/projects-detail/luxury-mountain-residence/2.webp",
+      "assets/projects-detail/luxury-mountain-residence/3.webp",
+      "assets/projects-detail/luxury-mountain-residence/4.webp",
+      "assets/projects-detail/luxury-mountain-residence/5.webp",
+      "assets/projects-detail/luxury-mountain-residence/6.webp",
+      "assets/projects-detail/luxury-mountain-residence/7.webp",
+      "assets/projects-detail/luxury-mountain-residence/8.webp",
+      "assets/projects-detail/luxury-mountain-residence/9.webp",
+      "assets/projects-detail/luxury-mountain-residence/10.webp"
     ],
     "location": "Timber Springs—Edwards, Colorado",
     "type": "Custom Home",
@@ -79,21 +79,21 @@ const PROJECTS = [
   {
     "id": 4498,
     "slug": "frost-creek-custom-home",
-    "thumb": "assets/portfolio/B-Berry-Frost-Creek-09-14-23-Dusk-Exterior-One-point-Web-1.jpg",
+    "thumb": "assets/portfolio/B-Berry-Frost-Creek-09-14-23-Dusk-Exterior-One-point-Web-1.webp",
     "title": "Frost Creek Custom Home",
     "cat": "custom-homes",
     "images": [
-      "assets/projects-detail/frost-creek-custom-home/0.jpg",
-      "assets/projects-detail/frost-creek-custom-home/1.jpg",
-      "assets/projects-detail/frost-creek-custom-home/2.jpg",
-      "assets/projects-detail/frost-creek-custom-home/3.jpg",
-      "assets/projects-detail/frost-creek-custom-home/4.jpg",
-      "assets/projects-detail/frost-creek-custom-home/5.jpg",
-      "assets/projects-detail/frost-creek-custom-home/6.jpg",
-      "assets/projects-detail/frost-creek-custom-home/7.jpg",
-      "assets/projects-detail/frost-creek-custom-home/8.jpg",
-      "assets/projects-detail/frost-creek-custom-home/9.jpg",
-      "assets/projects-detail/frost-creek-custom-home/10.jpg"
+      "assets/projects-detail/frost-creek-custom-home/0.webp",
+      "assets/projects-detail/frost-creek-custom-home/1.webp",
+      "assets/projects-detail/frost-creek-custom-home/2.webp",
+      "assets/projects-detail/frost-creek-custom-home/3.webp",
+      "assets/projects-detail/frost-creek-custom-home/4.webp",
+      "assets/projects-detail/frost-creek-custom-home/5.webp",
+      "assets/projects-detail/frost-creek-custom-home/6.webp",
+      "assets/projects-detail/frost-creek-custom-home/7.webp",
+      "assets/projects-detail/frost-creek-custom-home/8.webp",
+      "assets/projects-detail/frost-creek-custom-home/9.webp",
+      "assets/projects-detail/frost-creek-custom-home/10.webp"
     ],
     "location": "Frost Creek—Eagle, Colorado",
     "type": "Custom Home",
@@ -116,16 +116,16 @@ const PROJECTS = [
   {
     "id": 4488,
     "slug": "bachelor-gulch-remodel-2",
-    "thumb": "assets/portfolio/MAINKITCHEN.jpg",
+    "thumb": "assets/portfolio/MAINKITCHEN.webp",
     "title": "Bachelor Gulch Remodel",
     "cat": "remodels",
     "images": [
-      "assets/projects-detail/bachelor-gulch-remodel-2/0.jpg",
-      "assets/projects-detail/bachelor-gulch-remodel-2/1.jpg",
-      "assets/projects-detail/bachelor-gulch-remodel-2/2.jpg",
-      "assets/projects-detail/bachelor-gulch-remodel-2/3.jpg",
-      "assets/projects-detail/bachelor-gulch-remodel-2/4.jpg",
-      "assets/projects-detail/bachelor-gulch-remodel-2/5.jpg"
+      "assets/projects-detail/bachelor-gulch-remodel-2/0.webp",
+      "assets/projects-detail/bachelor-gulch-remodel-2/1.webp",
+      "assets/projects-detail/bachelor-gulch-remodel-2/2.webp",
+      "assets/projects-detail/bachelor-gulch-remodel-2/3.webp",
+      "assets/projects-detail/bachelor-gulch-remodel-2/4.webp",
+      "assets/projects-detail/bachelor-gulch-remodel-2/5.webp"
     ],
     "location": "Bachelor Gulch—Avon, Colorado",
     "type": "Remodel",
@@ -148,16 +148,16 @@ const PROJECTS = [
   {
     "id": 4476,
     "slug": "ascent-vascular-specialists-and-vein-center",
-    "thumb": "assets/portfolio/MAINENTRANCEDESKLIGHTER.jpg",
+    "thumb": "assets/portfolio/MAINENTRANCEDESKLIGHTER.webp",
     "title": "Ascent Vascular Specialists and Vein Center",
     "cat": "commercial",
     "images": [
-      "assets/projects-detail/ascent-vascular-specialists-and-vein-center/0.jpg",
-      "assets/projects-detail/ascent-vascular-specialists-and-vein-center/1.jpg",
-      "assets/projects-detail/ascent-vascular-specialists-and-vein-center/2.jpg",
-      "assets/projects-detail/ascent-vascular-specialists-and-vein-center/3.jpg",
-      "assets/projects-detail/ascent-vascular-specialists-and-vein-center/4.jpg",
-      "assets/projects-detail/ascent-vascular-specialists-and-vein-center/5.jpg"
+      "assets/projects-detail/ascent-vascular-specialists-and-vein-center/0.webp",
+      "assets/projects-detail/ascent-vascular-specialists-and-vein-center/1.webp",
+      "assets/projects-detail/ascent-vascular-specialists-and-vein-center/2.webp",
+      "assets/projects-detail/ascent-vascular-specialists-and-vein-center/3.webp",
+      "assets/projects-detail/ascent-vascular-specialists-and-vein-center/4.webp",
+      "assets/projects-detail/ascent-vascular-specialists-and-vein-center/5.webp"
     ],
     "location": "Edwards, Colorado",
     "type": "Commercial Remodel",
@@ -179,15 +179,15 @@ const PROJECTS = [
   {
     "id": 4456,
     "slug": "eagle-ranch-custom-home",
-    "thumb": "assets/portfolio/2B9A2439.jpg",
+    "thumb": "assets/portfolio/2B9A2439.webp",
     "title": "Eagle Ranch Custom Home",
     "cat": "custom-homes",
     "images": [
-      "assets/projects-detail/eagle-ranch-custom-home/0.jpg",
-      "assets/projects-detail/eagle-ranch-custom-home/1.jpg",
-      "assets/projects-detail/eagle-ranch-custom-home/2.jpg",
-      "assets/projects-detail/eagle-ranch-custom-home/3.jpg",
-      "assets/projects-detail/eagle-ranch-custom-home/4.jpg"
+      "assets/projects-detail/eagle-ranch-custom-home/0.webp",
+      "assets/projects-detail/eagle-ranch-custom-home/1.webp",
+      "assets/projects-detail/eagle-ranch-custom-home/2.webp",
+      "assets/projects-detail/eagle-ranch-custom-home/3.webp",
+      "assets/projects-detail/eagle-ranch-custom-home/4.webp"
     ],
     "location": "Eagle Ranch—Eagle, Colorado",
     "type": "Custom Home",
@@ -211,16 +211,16 @@ const PROJECTS = [
   {
     "id": 4385,
     "slug": "bachelor-gulch-remodel",
-    "thumb": "assets/portfolio/FRONTDRONE2-1.jpg",
+    "thumb": "assets/portfolio/FRONTDRONE2-1.webp",
     "title": "Bachelor Gulch Remodel",
     "cat": "remodels",
     "images": [
-      "assets/projects-detail/bachelor-gulch-remodel/0.jpg",
-      "assets/projects-detail/bachelor-gulch-remodel/1.jpg",
-      "assets/projects-detail/bachelor-gulch-remodel/2.jpg",
-      "assets/projects-detail/bachelor-gulch-remodel/3.jpg",
-      "assets/projects-detail/bachelor-gulch-remodel/4.jpg",
-      "assets/projects-detail/bachelor-gulch-remodel/5.jpg"
+      "assets/projects-detail/bachelor-gulch-remodel/0.webp",
+      "assets/projects-detail/bachelor-gulch-remodel/1.webp",
+      "assets/projects-detail/bachelor-gulch-remodel/2.webp",
+      "assets/projects-detail/bachelor-gulch-remodel/3.webp",
+      "assets/projects-detail/bachelor-gulch-remodel/4.webp",
+      "assets/projects-detail/bachelor-gulch-remodel/5.webp"
     ],
     "location": "Bachelor Gulch—Avon, Colorado",
     "type": "Remodel",
@@ -246,16 +246,16 @@ const PROJECTS = [
   {
     "id": 1223,
     "slug": "cordillera-remodel",
-    "thumb": "assets/portfolio/Cordillera-KITCHEN2-1.jpg",
+    "thumb": "assets/portfolio/Cordillera-KITCHEN2-1.webp",
     "title": "Cordillera Remodel",
     "cat": "remodels",
     "images": [
-      "assets/projects-detail/cordillera-remodel/0.jpg",
-      "assets/projects-detail/cordillera-remodel/1.jpg",
-      "assets/projects-detail/cordillera-remodel/2.jpg",
-      "assets/projects-detail/cordillera-remodel/3.jpg",
-      "assets/projects-detail/cordillera-remodel/4.jpg",
-      "assets/projects-detail/cordillera-remodel/5.jpg"
+      "assets/projects-detail/cordillera-remodel/0.webp",
+      "assets/projects-detail/cordillera-remodel/1.webp",
+      "assets/projects-detail/cordillera-remodel/2.webp",
+      "assets/projects-detail/cordillera-remodel/3.webp",
+      "assets/projects-detail/cordillera-remodel/4.webp",
+      "assets/projects-detail/cordillera-remodel/5.webp"
     ],
     "location": "Cordillera—Edwards, Colorado",
     "type": "Remodel, Garage, and Deck Addition Completion Date December 2023",
@@ -279,16 +279,16 @@ const PROJECTS = [
   {
     "id": 1225,
     "slug": "eagle-ranch-spec-home",
-    "thumb": "assets/portfolio/Eagle-Ranch-Spec-Home-1.jpg",
+    "thumb": "assets/portfolio/Eagle-Ranch-Spec-Home-1.webp",
     "title": "Eagle Ranch Spec Home",
     "cat": "custom-homes",
     "images": [
-      "assets/projects-detail/eagle-ranch-spec-home/0.jpg",
-      "assets/projects-detail/eagle-ranch-spec-home/1.jpg",
-      "assets/projects-detail/eagle-ranch-spec-home/2.jpg",
-      "assets/projects-detail/eagle-ranch-spec-home/3.jpg",
-      "assets/projects-detail/eagle-ranch-spec-home/4.jpg",
-      "assets/projects-detail/eagle-ranch-spec-home/5.jpg"
+      "assets/projects-detail/eagle-ranch-spec-home/0.webp",
+      "assets/projects-detail/eagle-ranch-spec-home/1.webp",
+      "assets/projects-detail/eagle-ranch-spec-home/2.webp",
+      "assets/projects-detail/eagle-ranch-spec-home/3.webp",
+      "assets/projects-detail/eagle-ranch-spec-home/4.webp",
+      "assets/projects-detail/eagle-ranch-spec-home/5.webp"
     ],
     "location": "Eagle Ranch—Eagle, Colorado",
     "type": "Spec Home",
@@ -312,11 +312,11 @@ const PROJECTS = [
   {
     "id": 4534,
     "slug": "welk-resorts-breckenridge",
-    "thumb": "assets/portfolio/welk-resorts-the-ranahan.jpg",
+    "thumb": "assets/portfolio/welk-resorts-the-ranahan.webp",
     "title": "Welk Resorts – Breckenridge",
     "cat": "commercial",
     "images": [
-      "assets/projects-detail/welk-resorts-breckenridge/0.jpg"
+      "assets/projects-detail/welk-resorts-breckenridge/0.webp"
     ],
     "location": "Breckenridge, Colorado",
     "type": "Resort Construction Completion Date 2019",
@@ -338,11 +338,11 @@ const PROJECTS = [
   {
     "id": 4373,
     "slug": "grand-timber-lodge-renovation",
-    "thumb": "assets/portfolio/grand-timber-lodge-2400.jpg",
+    "thumb": "assets/portfolio/grand-timber-lodge-2400.webp",
     "title": "Grand Timber Lodge Renovation",
     "cat": "commercial",
     "images": [
-      "assets/projects-detail/grand-timber-lodge-renovation/0.jpg"
+      "assets/projects-detail/grand-timber-lodge-renovation/0.webp"
     ],
     "location": "Breckenridge, Colorado",
     "type": "Resort Renovation Completion Date 2024",

@@ -60,3 +60,9 @@ if (filters.length) {
 }
 
 });
+
+// Secondary hero slides load after the first paint so the first image gets all the bandwidth.
+(() => {
+  const load = () => document.querySelectorAll(".slide img[data-src]").forEach(i => { i.src = i.dataset.src; i.removeAttribute("data-src"); });
+  document.readyState === "complete" ? load() : addEventListener("load", load);
+})();

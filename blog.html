@@ -14,7 +14,7 @@
 <body>
 
 <section class="page-hero">
-  <div class="bg"><img src="assets/projects/timber-lodge.jpg" alt=""></div>
+  <div class="bg"><img src="assets/projects/timber-lodge.webp" alt=""></div>
   <div class="wrap">
     <span class="eyebrow light">Blog</span>
     <h1>Latest News</h1>
@@ -34,7 +34,7 @@ const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { year: "
 CMS.ready.then(() => {
 document.getElementById("posts").innerHTML = POSTS.map(p => `
   <a class="post reveal" href="post.html?p=${p.slug}">
-    <div class="thumb"><img src="${p.image || 'assets/projects/exterior4.jpg'}" alt="" loading="lazy"></div>
+    <div class="thumb"><img src="${p.image || 'assets/projects/exterior4.webp'}" alt="" loading="lazy"></div>
     <div class="meta"><span class="tag">${p.cat}</span><span>${fmt(p.date)}</span></div>
     <h3>${p.title}</h3>
     <p>${p.excerpt}</p>

@@ -35,7 +35,7 @@ const CMS = (() => {
   const renderHero = slides => {
     const box = document.querySelector(".hero .slides");
     if (!box || !Array.isArray(slides) || !slides.length) return;
-    box.innerHTML = slides.map(s => `<div class="slide"><img src="${e(s.src)}" alt="${e(s.alt || "PCW project")}"></div>`).join("");
+    box.innerHTML = slides.map((s, i) => `<div class="slide"><img ${i ? "data-" : ""}src="${e(s.src)}" alt="${e(s.alt || "PCW project")}" decoding="async"></div>`).join("");
   };
 
   const apply = ([posts, projects, team, settings]) => {
@@ -45,7 +45,7 @@ const CMS = (() => {
     if (typeof POSTS !== "undefined") mergeInto(POSTS, posts, normPost, (a, b) => (b.date || "").localeCompare(a.date || ""));
     if (typeof PROJECTS !== "undefined") mergeInto(PROJECTS, projects, normProject, null, true);
   };
-  const KEY = "pcw-cms-v1";
+  const KEY = "pcw-cms-v2";
   const fetchAll = () => Promise.all([load("posts"), load("projects"), load("team_members"), load("site_settings")]).then(d => {
     try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {}
     return d;
