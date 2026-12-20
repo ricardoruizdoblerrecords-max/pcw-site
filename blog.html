@@ -33,7 +33,7 @@
 const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 CMS.ready.then(() => {
 document.getElementById("posts").innerHTML = POSTS.map(p => `
-  <a class="post reveal" href="post.html?p=${p.slug}">
+  <a class="post reveal" href="post?p=${p.slug}">
     <div class="thumb"><img src="${p.image || 'assets/projects/exterior4.webp'}" alt="" loading="lazy"></div>
     <div class="meta"><span class="tag">${p.cat}</span><span>${fmt(p.date)}</span></div>
     <h3>${p.title}</h3>

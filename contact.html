@@ -40,11 +40,14 @@
       <span class="eyebrow">Request a Quote</span>
       <h2 class="h2" style="font-size:clamp(28px,3.6vw,44px);margin-bottom:26px">Tell us about your project</h2>
       <div class="f-grid">
-        <label>Name<input name="name" required autocomplete="name"></label>
-        <label>Email<input name="email" type="email" required autocomplete="email"></label>
-        <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
-        <label>Project type<select name="project_type"><option>Custom Home</option><option>Remodel / Renovation</option><option>Commercial</option><option>Other</option></select></label>
-        <label class="full">Message<textarea name="message" rows="5" required></textarea></label>
+        <label>First Name *<input name="first_name" required autocomplete="given-name"></label>
+        <label>Last Name *<input name="last_name" required autocomplete="family-name"></label>
+        <label>Email *<input name="email" type="email" required autocomplete="email"></label>
+        <label>Phone Number *<input name="phone" type="tel" required autocomplete="tel"></label>
+        <label>Company Name<input name="company" autocomplete="organization"></label>
+        <label>How can we help you? *<select name="project_type" required><option value="">Please Select</option><option>General Inquiry</option><option>Request a Quote</option><option>Billing/Payment Question</option><option>Other</option></select></label>
+        <label class="full">Message *<textarea name="message" rows="5" required></textarea></label>
+        <label class="full">How did you hear about us?<input name="heard_from"></label>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       </div>
       <button class="btn btn-primary" type="submit">Send request</button>
@@ -63,10 +66,11 @@ document.getElementById("req-form").addEventListener("submit", async e => {
   const f = e.target, msg = document.getElementById("f-msg"), btn = f.querySelector("button");
   const d = Object.fromEntries(new FormData(f));
   if (d.website) return;
-  if (!d.name.trim() || !d.email.trim() || !d.message.trim()) { msg.className = "f-msg err"; msg.textContent = "Please fill in your name, email and message."; return; }
+  const t = k => (d[k] || "").trim();
+  if (!t("first_name") || !t("last_name") || !t("email") || !t("phone") || !t("project_type") || !t("message")) { msg.className = "f-msg err"; msg.textContent = "Please fill in all required fields (*)."; return; }
   btn.disabled = true; msg.className = "f-msg"; msg.textContent = "Sending…";
   try {
-    await CMS.submitRequest({ name: d.name.trim(), email: d.email.trim(), phone: d.phone.trim(), project_type: d.project_type, message: d.message.trim() });
+    await CMS.submitRequest({ name: `${t("first_name")} ${t("last_name")}`, first_name: t("first_name"), last_name: t("last_name"), email: t("email"), phone: t("phone"), company: t("company") || null, project_type: t("project_type"), heard_from: t("heard_from") || null, message: t("message") });
     f.reset(); msg.className = "f-msg ok"; msg.textContent = "Thank you! We received your request and will get back to you soon.";
   } catch {
     msg.className = "f-msg err"; msg.textContent = "We could not send your request. Please call us at 970.328.0403.";

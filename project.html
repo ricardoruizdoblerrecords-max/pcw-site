@@ -36,7 +36,7 @@ CMS.ready.then(() => {
   <section class="page-hero project-hero">
     <div class="bg"><img src="${p.images[0]}" alt="${p.title}"></div>
     <div class="wrap">
-      <a class="back" href="portfolio.html">← Portfolio</a>
+      <a class="back" href="portfolio">← Portfolio</a>
       <span class="eyebrow light">${CATS[p.cat] || "Project"}</span>
       <h1>${p.title}</h1>
     </div>
@@ -56,12 +56,12 @@ CMS.ready.then(() => {
       </div>
       ${gallery.length ? `<div class="gallery">${gallery.map((src, i) => `<figure class="reveal g${i % 5}"><img src="${src}" alt="${p.title} – photo ${i + 2}" loading="lazy"></figure>`).join("")}</div>` : ""}
       <div class="proj-nav reveal">
-        <a href="project.html?p=${prev.slug}"><small>← Previous</small><strong>${prev.title}</strong></a>
-        <a href="project.html?p=${next.slug}"><small>Next →</small><strong>${next.title}</strong></a>
+        <a href="project?p=${prev.slug}"><small>← Previous</small><strong>${prev.title}</strong></a>
+        <a href="project?p=${next.slug}"><small>Next →</small><strong>${next.title}</strong></a>
       </div>
     </div>
   </section>
-  <section class="cta"><div class="wrap"><h2 class="h2">Have a project in mind?</h2><p>Let’s build something exceptional together.</p><a class="btn btn-primary" href="contact.html">Get in touch</a></div></section>`;
+  <section class="cta"><div class="wrap"><h2 class="h2">Have a project in mind?</h2><p>Let’s build something exceptional together.</p><a class="btn btn-primary" href="contact">Get in touch</a></div></section>`;
 });
 </script>
 <script src="main.js"></script>

@@ -56,7 +56,7 @@ if (filters.length) {
     filters.forEach(x => x.classList.toggle("on", x === b));
     works.forEach(w => w.classList.toggle("hide", b.dataset.f !== "all" && w.dataset.cat !== b.dataset.f));
   }));
-  works.forEach((w, i) => { w.tabIndex = 0; w.setAttribute("role", "link"); const go = () => { location.href = "project.html?p=" + PROJECTS[i].slug; }; w.addEventListener("click", go); w.addEventListener("keydown", e => { if (e.key === "Enter") go(); }); });
+  works.forEach((w, i) => { w.tabIndex = 0; w.setAttribute("role", "link"); const go = () => { location.href = "project?p=" + PROJECTS[i].slug; }; w.addEventListener("click", go); w.addEventListener("keydown", e => { if (e.key === "Enter") go(); }); });
 }
 
 });

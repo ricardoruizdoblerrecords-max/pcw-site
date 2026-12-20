@@ -1,9 +1,9 @@
 const PAGES = [
-  ["index.html", "Home"],
-  ["portfolio.html", "Portfolio"],
-  ["team.html", "Team"],
-  ["blog.html", "Blog"],
-  ["contact.html", "Contact"]
+  ["./", "Home"],
+  ["portfolio", "Portfolio"],
+  ["team", "Team"],
+  ["blog", "Blog"],
+  ["contact", "Contact"]
 ];
 const LINKS = {
   instagram: "https://www.instagram.com/pcwbuilds/",
@@ -18,12 +18,17 @@ const ICON = {
 const social = (cls = "") => `<div class="social ${cls}">${Object.keys(LINKS).map(k =>
   `<a href="${LINKS[k]}" target="_blank" rel="noopener noreferrer" aria-label="${k[0].toUpperCase() + k.slice(1)}">${ICON[k]}</a>`).join("")}</div>`;
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const here = location.pathname.split("/").pop() || "index.html";
-const activePage = here === "project.html" ? "portfolio.html" : here === "post.html" ? "blog.html" : here;
+const here = location.pathname.split("/").pop().replace(/\.html$/, "");
+const activePage = here === "project" ? "portfolio" : here === "post" ? "blog" : here === "" || here === "index" ? "./" : here;
+// Show clean URLs (no .html) even if someone opens an old link.
+if (/^https?:$/.test(location.protocol) && /\.html$/.test(location.pathname)) {
+  const clean = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+  history.replaceState(null, "", clean + location.search + location.hash);
+}
 
 document.body.insertAdjacentHTML("afterbegin", `
 <header class="header"><div class="header-bar">
-  <a class="brand" href="index.html" aria-label="Precision Construction West"><img src="assets/logo.png" alt="Precision Construction West"></a>
+  <a class="brand" href="./" aria-label="Precision Construction West"><img src="assets/logo.png" alt="Precision Construction West"></a>
   <nav class="nav">${PAGES.map(([h, n]) => `<a href="${h}" class="${h === activePage ? "active" : ""}">${n}</a>`).join("")}</nav>
   <div class="header-right"><a class="phone" href="tel:+19703280403">(970) 328-0403</a>
   <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span></button></div>

@@ -263,7 +263,9 @@ async function openRequest(id) {
       <div><small>Name</small><div>${esc(r.name)}</div></div>
       <div><small>Email</small><div><a href="mailto:${esc(r.email)}?subject=${subj}">${esc(r.email)}</a></div></div>
       <div><small>Phone</small><div>${r.phone ? `<a href="tel:${esc(r.phone)}">${esc(r.phone)}</a>` : "—"}</div></div>
-      <div><small>Project type</small><div>${esc(r.project_type || "—")}</div></div>
+      <div><small>Company</small><div>${esc(r.company || "—")}</div></div>
+      <div><small>How can we help</small><div>${esc(r.project_type || "—")}</div></div>
+      <div><small>Heard about us from</small><div>${esc(r.heard_from || "—")}</div></div>
     </div>
     <div><small>Message</small><div style="white-space:pre-wrap;line-height:1.6;margin-top:4px">${esc(r.message)}</div></div>
     <div class="a-row"><a class="a-btn" href="mailto:${esc(r.email)}?subject=${subj}" style="text-decoration:none">Reply by email</a>

@@ -31,7 +31,7 @@ CMS.ready.then(() => {
   <section class="page-hero">
     <div class="bg"><img src="${p.image || "assets/projects/timber-lodge.webp"}" alt=""></div>
     <div class="wrap">
-      <a class="back" href="blog.html">← Latest News</a>
+      <a class="back" href="blog">← Latest News</a>
       <span class="eyebrow light">${p.cat}</span>
       <h1 style="font-size:clamp(30px,4.6vw,62px)">${p.title}</h1>
     </div>
@@ -43,8 +43,8 @@ CMS.ready.then(() => {
       <div class="body reveal">${p.content}</div>
     </article>
     <div class="proj-nav reveal" style="max-width:820px;margin-inline:auto">
-      ${newer ? `<a href="post.html?p=${newer.slug}"><small>← Newer</small><strong>${newer.title}</strong></a>` : "<span></span>"}
-      ${older ? `<a href="post.html?p=${older.slug}"><small>Older →</small><strong>${older.title}</strong></a>` : "<span></span>"}
+      ${newer ? `<a href="post?p=${newer.slug}"><small>← Newer</small><strong>${newer.title}</strong></a>` : "<span></span>"}
+      ${older ? `<a href="post?p=${older.slug}"><small>Older →</small><strong>${older.title}</strong></a>` : "<span></span>"}
     </div></div>
   </section>`;
 });

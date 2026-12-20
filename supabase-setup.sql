@@ -130,3 +130,6 @@ grant execute on function admin_list_users(), admin_create_user(text, text), adm
 
 -- Realtime for the admin panel
 alter publication supabase_realtime add table public.requests;
+
+-- Contact form fields
+alter table public.requests add column if not exists first_name text, add column if not exists last_name text, add column if not exists company text, add column if not exists heard_from text;
