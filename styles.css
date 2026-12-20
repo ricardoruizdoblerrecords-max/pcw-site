@@ -495,3 +495,6 @@ a.pill:hover { background: rgba(255,255,255,.28); transform: translateY(-3px); }
 .f-msg { margin-top: 18px; font-weight: 500; }
 .f-msg.ok { color: #1f7a1f; } .f-msg.err { color: #b3261e; }
 @media (max-width: 760px) { .f-grid { grid-template-columns: 1fr; } }
+
+.team-hero .bg { opacity: .95; }
+.team-hero::after { background: linear-gradient(100deg, rgba(18, 37, 26, .85) 0%, rgba(18, 37, 26, .25) 45%, rgba(18, 37, 26, .05) 100%); }
