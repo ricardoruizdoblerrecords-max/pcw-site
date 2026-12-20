@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Admin | Precision Construction West</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preload" href="assets/fonts/GoogleSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<style>
+body.adm { background: #eef2ea; color: #14231a; min-height: 100vh; padding: 0; }
+.adm [hidden] { display: none !important; }
+.adm h1, .adm h2, .adm h3 { margin: 0; color: var(--green-deep); }
+.adm button { font: inherit; cursor: pointer; }
+.a-btn { border: 0; border-radius: 999px; padding: 12px 22px; font-weight: 600; background: var(--green); color: #fff; transition: transform .2s, box-shadow .2s, background .2s; }
+.a-btn:hover { background: #3f9740; transform: translateY(-1px); }
+.a-btn.ghost { background: #fff; color: var(--green-deep); box-shadow: inset 0 0 0 2px #d7e3cf; }
+.a-btn.ghost:hover { background: var(--green-soft); }
+.a-btn.danger { background: #fff; color: #b3261e; box-shadow: inset 0 0 0 2px #f0c9c5; }
+.a-btn.danger:hover { background: #fdeceb; }
+.a-btn.sm { padding: 8px 16px; font-size: 14px; }
+.a-btn:disabled { opacity: .6; cursor: default; transform: none; }
+.a-in, .a-ta, .a-sel { width: 100%; font: inherit; font-size: 16px; padding: 14px 18px; border-radius: 18px; border: 2px solid #dbe5d4; background: #fff; outline: none; color: #14231a; }
+.a-in:focus, .a-ta:focus, .a-sel:focus, .editor:focus { border-color: var(--green); }
+.a-ta { resize: vertical; min-height: 110px; }
+#login { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: linear-gradient(160deg, var(--green-night), var(--green-deep)); }
+.login-card { background: #fff; border-radius: 40px; padding: 44px 40px; width: min(420px, 100%); display: grid; gap: 16px; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
+.login-card img { width: 110px; margin: 0 auto 4px; }
+.login-card h1 { font-size: 28px; text-align: center; }
+.login-card p { margin: 0; text-align: center; color: #5d6d62; }
+.err { color: #b3261e; font-size: 14px; min-height: 18px; text-align: center; }
+.a-top { position: sticky; top: 0; z-index: 20; background: #fff; display: flex; align-items: center; gap: 18px; padding: 14px clamp(16px, 3vw, 40px); box-shadow: 0 2px 18px rgba(20, 35, 26, .08); flex-wrap: wrap; }
+.a-top img { height: 40px; }
+.a-tabs { display: flex; gap: 8px; flex: 1; flex-wrap: wrap; }
+.a-tabs button { border: 0; background: transparent; padding: 10px 20px; border-radius: 999px; font-weight: 600; color: #4a5a50; }
+.a-tabs button.on { background: var(--green-soft); color: var(--green-deep); }
+.badge { display: inline-block; min-width: 22px; padding: 1px 8px; margin-left: 6px; border-radius: 999px; background: var(--green); color: #fff; font-size: 12px; text-align: center; }
+.a-main { max-width: 1100px; margin: 0 auto; padding: 34px clamp(16px, 3vw, 40px) 90px; }
+.a-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.a-head h2 { font-size: 32px; }
+.a-card { background: #fff; border-radius: 28px; padding: 22px 26px; margin-bottom: 14px; box-shadow: 0 4px 20px rgba(20, 35, 26, .05); }
+.a-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.a-row .thumb { width: 84px; height: 64px; border-radius: 16px; object-fit: cover; background: var(--green-soft); flex: none; }
+.a-row .grow { flex: 1; min-width: 200px; }
+.a-row .grow strong { display: block; font-size: 17px; }
+.a-row .grow small { color: #6a7a70; }
+.a-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 12px; border-radius: 999px; background: var(--green-soft); color: var(--green-deep); margin-left: 8px; vertical-align: middle; }
+.pill.warn { background: #fbe9c8; color: #8a5a00; }
+.req.unread { border-left: 6px solid var(--green); }
+.req .msg { margin: 12px 0 14px; white-space: pre-wrap; line-height: 1.6; }
+.req a { color: var(--green-deep); font-weight: 600; }
+.a-form { display: grid; gap: 18px; }
+.a-form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.a-form label { display: grid; gap: 7px; font-weight: 600; font-size: 14px; color: var(--green-deep); }
+.a-form label small { font-weight: 400; color: #6a7a70; }
+.toolbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.toolbar button { border: 0; background: var(--green-soft); color: var(--green-deep); border-radius: 12px; padding: 8px 14px; font-weight: 700; }
+.editor { min-height: 300px; background: #fff; border: 2px solid #dbe5d4; border-radius: 20px; padding: 20px; outline: none; line-height: 1.7; overflow: auto; }
+.editor img { max-width: 100%; border-radius: 16px; }
+.editor h2, .editor h3 { margin: 18px 0 8px; }
+.gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.gal .g { position: relative; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
+.gal .g img { width: 100%; height: 110px; object-fit: cover; display: block; }
+.gal .g .gb { display: flex; justify-content: space-between; padding: 6px; }
+.gal .g .gb button { border: 0; background: var(--green-soft); border-radius: 10px; padding: 4px 10px; }
+.gal .g .gb button.x { background: #fdeceb; color: #b3261e; }
+.gal .g .first { position: absolute; top: 8px; left: 8px; background: var(--green); color: #fff; font-size: 11px; padding: 2px 10px; border-radius: 999px; font-weight: 600; }
+.cover-prev { width: 220px; height: 140px; object-fit: cover; border-radius: 20px; background: var(--green-soft); }
+.chk { display: flex !important; grid-template-columns: none; align-items: center; gap: 10px !important; }
+.chk input { width: 20px; height: 20px; accent-color: var(--green); }
+.empty { text-align: center; padding: 60px 20px; color: #6a7a70; }
+#toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(30px); background: var(--green-deep); color: #fff; padding: 14px 26px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all .35s; z-index: 99; }
+#toast.show { opacity: 1; transform: translateX(-50%); }
+#toast.bad { background: #b3261e; }
+@media (max-width: 700px) { .a-form .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="adm">
+
+<section id="login" hidden>
+  <form class="login-card" id="login-form">
+    <img src="assets/logo.png" alt="PCW">
+    <h1>Admin</h1>
+    <p>Sign in to manage the website.</p>
+    <input class="a-in" type="email" name="email" placeholder="Email" required autocomplete="username">
+    <input class="a-in" type="password" name="password" placeholder="Password" required autocomplete="current-password">
+    <div class="err" id="login-err"></div>
+    <button class="a-btn" type="submit">Sign in</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="a-top">
+    <img src="assets/logo.png" alt="PCW">
+    <nav class="a-tabs" id="tabs">
+      <button data-t="requests">Requests <span class="badge" id="req-badge" hidden>0</span></button>
+      <button data-t="blog">Blog</button>
+      <button data-t="projects">Projects</button>
+    </nav>
+    <button class="a-btn ghost sm" id="logout">Sign out</button>
+  </header>
+  <main class="a-main" id="view"></main>
+</div>
+<div id="toast"></div>
+
+<script src="cms-config.js"></script>
+<script src="posts.js"></script>
+<script src="projects.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const slugify = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
+const fmt = d => d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : "";
+const CATS = { "custom-homes": "Custom Homes", remodels: "Remodels", commercial: "Commercial" };
+let toastT;
+const toast = (m, bad) => { const t = $("#toast"); t.textContent = m; t.className = "show" + (bad ? " bad" : ""); clearTimeout(toastT); toastT = setTimeout(() => t.className = "", 3200); };
+
+const sb = (CMS_CONFIG.url && CMS_CONFIG.anonKey && window.supabase) ? supabase.createClient(CMS_CONFIG.url, CMS_CONFIG.anonKey) : null;
+let tab = "requests", dbPosts = [], dbProjects = [], requests = [];
+
+// ---------- auth ----------
+async function boot() {
+  if (!sb) {
+    $("#login").hidden = false;
+    $("#login-form").innerHTML = `<img src="assets/logo.png" alt="PCW"><h1>Not configured</h1><p>Add the Supabase URL and key in <b>cms-config.js</b> (see supabase-setup.sql).</p>`;
+    return;
+  }
+  const { data } = await sb.auth.getSession();
+  data.session ? enter() : ($("#login").hidden = false);
+}
+$("#login-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, btn = $("button", f);
+  btn.disabled = true; $("#login-err").textContent = "";
+  const { error } = await sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value });
+  btn.disabled = false;
+  if (error) { $("#login-err").textContent = "Incorrect email or password."; return; }
+  $("#login").hidden = true; enter();
+});
+$("#logout").addEventListener("click", async () => { await sb.auth.signOut(); location.reload(); });
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(b.dataset.t); });
+
+async function enter() {
+  $("#login").hidden = true; $("#app").hidden = false;
+  await refresh();
+  go("requests");
+}
+async function refresh() {
+  const [p, pr, r] = await Promise.all([
+    sb.from("posts").select("*"), sb.from("projects").select("*"),
+    sb.from("requests").select("*").order("created_at", { ascending: false })
+  ]);
+  if (p.error || pr.error || r.error) toast("Could not load data. Did you run supabase-setup.sql?", true);
+  dbPosts = p.data || []; dbProjects = pr.data || []; requests = r.data || [];
+  const unread = requests.filter(x => !x.read).length;
+  $("#req-badge").hidden = !unread; $("#req-badge").textContent = unread;
+}
+function go(t) {
+  tab = t;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  ({ requests: viewRequests, blog: viewBlog, projects: viewProjects })[t]();
+  scrollTo(0, 0);
+}
+
+// ---------- images ----------
+function resize(file, max = 1800) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => b ? res(b) : rej(new Error("resize")), "image/jpeg", .82);
+      URL.revokeObjectURL(img.src);
+    };
+    img.onerror = () => rej(new Error("image"));
+    img.src = URL.createObjectURL(file);
+  });
+}
+async function upload(file, folder) {
+  const blob = await resize(file);
+  const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.jpg`;
+  const { error } = await sb.storage.from("media").upload(path, blob, { contentType: "image/jpeg", cacheControl: "31536000" });
+  if (error) throw error;
+  return sb.storage.from("media").getPublicUrl(path).data.publicUrl;
+}
+const pickFiles = (multiple = false) => new Promise(res => {
+  const i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.multiple = multiple;
+  i.onchange = () => res([...i.files]); i.click();
+});
+
+// ---------- requests ----------
+function viewRequests() {
+  const v = $("#view");
+  v.innerHTML = `<div class="a-head"><h2>Requests</h2></div>` + (requests.length ? requests.map(r => `
+    <div class="a-card req ${r.read ? "" : "unread"}" data-id="${r.id}">
+      <div class="a-row"><div class="grow"><strong>${esc(r.name)} ${r.read ? "" : '<span class="pill">New</span>'}</strong>
+        <small>${new Date(r.created_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}${r.project_type ? " · " + esc(r.project_type) : ""}</small></div>
+        <div class="a-acts"><button class="a-btn ghost sm" data-a="read">${r.read ? "Mark unread" : "Mark read"}</button><button class="a-btn danger sm" data-a="del">Delete</button></div></div>
+      <div class="msg">${esc(r.message)}</div>
+      <div><a href="mailto:${esc(r.email)}">${esc(r.email)}</a>${r.phone ? ` &nbsp;·&nbsp; <a href="tel:${esc(r.phone)}">${esc(r.phone)}</a>` : ""}</div>
+    </div>`).join("") : `<div class="a-card empty">No requests yet.</div>`);
+  v.onclick = async e => {
+    const b = e.target.closest("[data-a]"); if (!b) return;
+    const id = b.closest("[data-id]").dataset.id, r = requests.find(x => x.id === id);
+    if (b.dataset.a === "read") await sb.from("requests").update({ read: !r.read }).eq("id", id);
+    if (b.dataset.a === "del") { if (!confirm("Delete this request?")) return; await sb.from("requests").delete().eq("id", id); }
+    await refresh(); viewRequests();
+  };
+}
+
+// ---------- blog ----------
+function allPosts() {
+  const map = new Map();
+  POSTS.forEach(p => map.set(p.slug, { ...p, src: "static" }));
+  dbPosts.forEach(r => {
+    const base = map.get(r.slug);
+    map.set(r.slug, { ...(base || {}), slug: r.slug, title: r.title, date: r.date, excerpt: r.excerpt, cat: r.cat, image: r.image, content: r.content, src: base ? "edited" : "new", hidden: r.published === false });
+  });
+  return [...map.values()].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+}
+function viewBlog() {
+  const list = allPosts();
+  $("#view").innerHTML = `<div class="a-head"><h2>Blog</h2><button class="a-btn" id="new">+ New post</button></div>` + list.map(p => `
+    <div class="a-card a-row" data-slug="${esc(p.slug)}">
+      <img class="thumb" src="${esc(p.image || "assets/projects/exterior4.jpg")}" alt="">
+      <div class="grow"><strong>${esc(p.title)}${p.hidden ? '<span class="pill warn">Hidden</span>' : p.src === "new" ? '<span class="pill">New</span>' : p.src === "edited" ? '<span class="pill">Edited</span>' : ""}</strong><small>${fmt(p.date)} · ${esc(p.cat || "")}</small></div>
+      <div class="a-acts">
+        ${p.hidden ? "" : `<button class="a-btn ghost sm" data-a="edit">Edit</button>`}
+        ${p.hidden || p.src === "edited" ? `<button class="a-btn ghost sm" data-a="restore">${p.hidden ? "Show again" : "Restore original"}</button>` : ""}
+        ${!p.hidden ? `<button class="a-btn danger sm" data-a="del">${p.src === "new" ? "Delete" : "Hide"}</button>` : ""}
+      </div>
+    </div>`).join("");
+  $("#new").onclick = () => postForm();
+  $("#view").onclick = async e => {
+    const b = e.target.closest("[data-a]"); if (!b) return;
+    const slug = b.closest("[data-slug]").dataset.slug, p = list.find(x => x.slug === slug);
+    if (b.dataset.a === "edit") return postForm(p);
+    if (b.dataset.a === "restore") await sb.from("posts").delete().eq("slug", slug);
+    if (b.dataset.a === "del") {
+      if (!confirm(p.src === "new" ? "Delete this post permanently?" : "Hide this post from the website?")) return;
+      p.src === "new" ? await sb.from("posts").delete().eq("slug", slug)
+        : await sb.from("posts").upsert({ slug, title: p.title, date: p.date, excerpt: p.excerpt, cat: p.cat, image: p.image, content: p.content, published: false }, { onConflict: "slug" });
+    }
+    await refresh(); viewBlog();
+  };
+}
+function postForm(p) {
+  const isEdit = !!p;
+  p = p || { title: "", slug: "", date: new Date().toISOString().slice(0, 10), cat: "News", excerpt: "", image: "", content: "" };
+  $("#view").onclick = null;
+  $("#view").innerHTML = `<div class="a-head"><h2>${isEdit ? "Edit post" : "New post"}</h2><button class="a-btn ghost" id="back">← Back</button></div>
+  <form class="a-form a-card" id="pf">
+    <label>Title<input class="a-in" name="title" required value="${esc(p.title)}"></label>
+    <div class="two">
+      <label>Category<input class="a-in" name="cat" list="cats" value="${esc(p.cat)}"><datalist id="cats"><option>News</option><option>Construction</option><option>Design</option><option>Company</option></datalist></label>
+      <label>Date<input class="a-in" type="date" name="date" required value="${esc(p.date)}"></label>
+    </div>
+    <label>Summary <small>(shown on the blog list)</small><textarea class="a-ta" name="excerpt" style="min-height:80px">${esc(p.excerpt)}</textarea></label>
+    <label>Cover image
+      <div class="a-row"><img class="cover-prev" id="cover" src="${esc(p.image || "assets/projects/exterior4.jpg")}" alt=""><button class="a-btn ghost sm" type="button" id="pick">Change image</button></div></label>
+    <label>Content
+      <div class="toolbar" id="tb">
+        <button type="button" data-c="formatBlock:h2">H2</button><button type="button" data-c="formatBlock:h3">H3</button><button type="button" data-c="formatBlock:p">P</button>
+        <button type="button" data-c="bold"><b>B</b></button><button type="button" data-c="italic"><i>I</i></button>
+        <button type="button" data-c="insertUnorderedList">• List</button><button type="button" data-c="insertOrderedList">1. List</button>
+        <button type="button" data-c="link">Link</button><button type="button" data-c="image">Image</button><button type="button" data-c="removeFormat">Clear</button>
+      </div>
+      <div class="editor" id="ed" contenteditable="true">${p.content || "<p></p>"}</div></label>
+    <div class="a-row"><button class="a-btn" type="submit">Save post</button><span class="err" id="pe"></span></div>
+  </form>`;
+  let image = p.image || "";
+  $("#back").onclick = viewBlog;
+  $("#pick").onclick = async () => {
+    const [f] = await pickFiles(); if (!f) return;
+    try { toast("Uploading…"); image = await upload(f, "blog"); $("#cover").src = image; toast("Image uploaded"); } catch { toast("Upload failed", true); }
+  };
+  $("#tb").onmousedown = e => e.preventDefault();
+  $("#tb").onclick = async e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const [c, v] = b.dataset.c.split(":"); $("#ed").focus();
+    if (c === "link") { const u = prompt("Link URL (https://…)"); if (u) document.execCommand("createLink", false, u); }
+    else if (c === "image") {
+      const [f] = await pickFiles(); if (!f) return;
+      try { toast("Uploading…"); const u = await upload(f, "blog"); $("#ed").focus(); document.execCommand("insertHTML", false, `<p><img src="${u}" alt=""></p>`); toast("Image added"); } catch { toast("Upload failed", true); }
+    } else document.execCommand(c, false, v);
+  };
+  $("#pf").onsubmit = async e => {
+    e.preventDefault();
+    const f = e.target, btn = $("button[type=submit]", f);
+    const row = { slug: isEdit ? p.slug : slugify(f.title.value) || "post-" + Date.now(), title: f.title.value.trim(), date: f.date.value, cat: f.cat.value.trim() || "News",
+      excerpt: f.excerpt.value.trim(), image: image || null, content: $("#ed").innerHTML, published: true };
+    if (!isEdit && (allPosts().some(x => x.slug === row.slug))) row.slug += "-" + Date.now().toString(36);
+    btn.disabled = true;
+    const { error } = await sb.from("posts").upsert(row, { onConflict: "slug" });
+    btn.disabled = false;
+    if (error) { $("#pe").textContent = "Could not save: " + error.message; return; }
+    toast("Post saved"); await refresh(); viewBlog();
+  };
+}
+
+// ---------- projects ----------
+function allProjects() {
+  const map = new Map();
+  PROJECTS.forEach(p => map.set(p.slug, { ...p, src: "static" }));
+  dbProjects.forEach(r => {
+    const base = map.get(r.slug);
+    map.set(r.slug, { ...(base || {}), ...r, features: r.features || [], summary: r.summary || [], images: r.images || [], src: base ? "edited" : "new", hidden: r.published === false });
+  });
+  return [...map.values()].sort((a, b) => (a.src === "new" ? 0 : 1) - (b.src === "new" ? 0 : 1));
+}
+function viewProjects() {
+  const list = allProjects();
+  $("#view").innerHTML = `<div class="a-head"><h2>Projects</h2><button class="a-btn" id="new">+ New project</button></div>` + list.map(p => `
+    <div class="a-card a-row" data-slug="${esc(p.slug)}">
+      <img class="thumb" src="${esc(p.thumb || (p.images || [])[0] || "assets/logo.png")}" alt="">
+      <div class="grow"><strong>${esc(p.title)}${p.hidden ? '<span class="pill warn">Hidden</span>' : p.src === "new" ? '<span class="pill">New</span>' : p.src === "edited" ? '<span class="pill">Edited</span>' : ""}</strong><small>${esc(CATS[p.cat] || p.cat || "")} · ${(p.images || []).length} photos</small></div>
+      <div class="a-acts">
+        ${p.hidden ? "" : `<button class="a-btn ghost sm" data-a="edit">Edit</button>`}
+        ${p.hidden || p.src === "edited" ? `<button class="a-btn ghost sm" data-a="restore">${p.hidden ? "Show again" : "Restore original"}</button>` : ""}
+        ${!p.hidden ? `<button class="a-btn danger sm" data-a="del">${p.src === "new" ? "Delete" : "Hide"}</button>` : ""}
+      </div>
+    </div>`).join("");
+  $("#new").onclick = () => projectForm();
+  $("#view").onclick = async e => {
+    const b = e.target.closest("[data-a]"); if (!b) return;
+    const slug = b.closest("[data-slug]").dataset.slug, p = list.find(x => x.slug === slug);
+    if (b.dataset.a === "edit") return projectForm(p);
+    if (b.dataset.a === "restore") await sb.from("projects").delete().eq("slug", slug);
+    if (b.dataset.a === "del") {
+      if (!confirm(p.src === "new" ? "Delete this project permanently?" : "Hide this project from the website?")) return;
+      p.src === "new" ? await sb.from("projects").delete().eq("slug", slug)
+        : await sb.from("projects").upsert({ ...projectRow(p), published: false }, { onConflict: "slug" });
+    }
+    await refresh(); viewProjects();
+  };
+}
+const projectRow = p => ({ slug: p.slug, title: p.title, cat: p.cat, thumb: p.thumb || null, images: p.images || [], location: p.location || null, type: p.type || null, size: p.size || null,
+  features: p.features || [], summary: p.summary || [], architect: p.architect || null, designer: p.designer || null, partners: p.partners || null, managers: p.managers || null, published: true });
+
+function projectForm(p) {
+  const isEdit = !!p;
+  p = p || { title: "", cat: "custom-homes", images: [], features: [], summary: [] };
+  let images = [...(p.images || [])], thumb = p.thumb || "";
+  $("#view").onclick = null;
+  $("#view").innerHTML = `<div class="a-head"><h2>${isEdit ? "Edit project" : "New project"}</h2><button class="a-btn ghost" id="back">← Back</button></div>
+  <form class="a-form a-card" id="pf">
+    <label>Title<input class="a-in" name="title" required value="${esc(p.title)}"></label>
+    <div class="two">
+      <label>Category<select class="a-sel" name="cat">${Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${p.cat === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+      <label>Location<input class="a-in" name="location" value="${esc(p.location)}" placeholder="Avon, Colorado"></label>
+    </div>
+    <div class="two">
+      <label>Project type<input class="a-in" name="type" value="${esc(p.type)}"></label>
+      <label>Project size<input class="a-in" name="size" value="${esc(p.size)}"></label>
+    </div>
+    <label>Card image <small>(shown in the portfolio grid; if empty the first gallery photo is used)</small>
+      <div class="a-row"><img class="cover-prev" id="thumb" src="${esc(thumb || images[0] || "assets/logo.png")}" alt=""><button class="a-btn ghost sm" type="button" id="pickthumb">Change image</button></div></label>
+    <label>Photos <small>(the first one is the cover of the project page)</small>
+      <div class="gal" id="gal"></div>
+      <div><button class="a-btn ghost sm" type="button" id="addimgs">+ Add photos</button></div></label>
+    <label>Summary <small>(separate paragraphs with a blank line)</small><textarea class="a-ta" name="summary" style="min-height:160px">${esc((p.summary || []).join("\n\n"))}</textarea></label>
+    <label>Key features <small>(one per line)</small><textarea class="a-ta" name="features">${esc((p.features || []).join("\n"))}</textarea></label>
+    <div class="two">
+      <label>Architect<input class="a-in" name="architect" value="${esc(p.architect)}"></label>
+      <label>Designer<input class="a-in" name="designer" value="${esc(p.designer)}"></label>
+      <label>Other partners<input class="a-in" name="partners" value="${esc(p.partners)}"></label>
+      <label>Project manager<input class="a-in" name="managers" value="${esc(p.managers)}"></label>
+    </div>
+    <div class="a-row"><button class="a-btn" type="submit">Save project</button><span class="err" id="pe"></span></div>
+  </form>`;
+  const drawGal = () => {
+    $("#gal").innerHTML = images.map((u, i) => `<div class="g" data-i="${i}"><img src="${esc(u)}" alt="">${i === 0 ? '<span class="first">Cover</span>' : ""}<div class="gb"><button type="button" data-m="-1">←</button><button type="button" data-m="1">→</button><button type="button" class="x" data-m="x">✕</button></div></div>`).join("") || `<small>No photos yet.</small>`;
+    if (!thumb) $("#thumb").src = images[0] || "assets/logo.png";
+  };
+  drawGal();
+  $("#gal").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const i = +b.closest(".g").dataset.i, m = b.dataset.m;
+    if (m === "x") images.splice(i, 1);
+    else { const j = i + +m; if (j < 0 || j >= images.length) return; [images[i], images[j]] = [images[j], images[i]]; }
+    drawGal();
+  };
+  $("#back").onclick = viewProjects;
+  $("#pickthumb").onclick = async () => {
+    const [f] = await pickFiles(); if (!f) return;
+    try { toast("Uploading…"); thumb = await upload(f, "projects"); $("#thumb").src = thumb; toast("Image uploaded"); } catch { toast("Upload failed", true); }
+  };
+  $("#addimgs").onclick = async () => {
+    const files = await pickFiles(true); if (!files.length) return;
+    try {
+      for (let k = 0; k < files.length; k++) { toast(`Uploading ${k + 1} / ${files.length}…`); images.push(await upload(files[k], "projects")); drawGal(); }
+      toast("Photos added");
+    } catch { toast("Upload failed", true); }
+  };
+  $("#pf").onsubmit = async e => {
+    e.preventDefault();
+    const f = e.target, btn = $("button[type=submit]", f), val = n => f[n].value.trim();
+    const row = { slug: isEdit ? p.slug : slugify(val("title")) || "project-" + Date.now(), title: val("title"), cat: f.cat.value, thumb: thumb || null, images,
+      location: val("location") || null, type: val("type") || null, size: val("size") || null,
+      summary: val("summary").split(/\n\s*\n/).map(s => s.trim()).filter(Boolean), features: val("features").split("\n").map(s => s.trim()).filter(Boolean),
+      architect: val("architect") || null, designer: val("designer") || null, partners: val("partners") || null, managers: val("managers") || null, published: true };
+    if (!isEdit && allProjects().some(x => x.slug === row.slug)) row.slug += "-" + Date.now().toString(36);
+    if (!images.length) { $("#pe").textContent = "Add at least one photo."; return; }
+    btn.disabled = true;
+    const { error } = await sb.from("projects").upsert(row, { onConflict: "slug" });
+    btn.disabled = false;
+    if (error) { $("#pe").textContent = "Could not save: " + error.message; return; }
+    toast("Project saved"); await refresh(); viewProjects();
+  };
+}
+
+boot();
+</script>
+</body>
+</html>

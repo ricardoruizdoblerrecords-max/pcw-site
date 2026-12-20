@@ -483,3 +483,15 @@ a.pill:hover { background: rgba(255,255,255,.28); transform: translateY(-3px); }
   .hero { min-height: 100svh; }
   .slide img { object-position: 50% 40%; }
 }
+
+/* Request form */
+.req-form { background: var(--cream); border-radius: var(--r-xl); padding: clamp(28px, 4vw, 56px); max-width: 920px; margin: 0 auto; }
+.f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 26px; }
+.f-grid label { display: grid; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--green-deep); }
+.f-grid .full { grid-column: 1 / -1; }
+.f-grid input, .f-grid select, .f-grid textarea { font: inherit; font-size: 16px; text-transform: none; letter-spacing: 0; font-weight: 400; padding: 16px 20px; border-radius: var(--r-md); border: 2px solid transparent; background: #fff; color: #111; outline: none; transition: border-color .3s; }
+.f-grid input:focus, .f-grid select:focus, .f-grid textarea:focus { border-color: var(--green); }
+.f-grid .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.f-msg { margin-top: 18px; font-weight: 500; }
+.f-msg.ok { color: #1f7a1f; } .f-msg.err { color: #b3261e; }
+@media (max-width: 760px) { .f-grid { grid-template-columns: 1fr; } }

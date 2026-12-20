@@ -12,10 +12,12 @@
 
 <main id="post"></main>
 
+<script src="cms-config.js"></script>
 <script src="posts.js"></script>
+<script src="cms.js"></script>
 <script src="components.js"></script>
 <script>
-(() => {
+CMS.ready.then(() => {
   const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
   let i = POSTS.findIndex(p => p.slug === new URLSearchParams(location.search).get("p"));
   if (i < 0) i = 0;
@@ -42,7 +44,7 @@
       ${older ? `<a href="post.html?p=${older.slug}"><small>Older →</small><strong>${older.title}</strong></a>` : "<span></span>"}
     </div></div>
   </section>`;
-})();
+});
 </script>
 <script src="main.js"></script>
 </body>

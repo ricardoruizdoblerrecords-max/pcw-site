@@ -27,26 +27,22 @@
       <button data-f="custom-homes">Custom Homes</button>
       <button data-f="remodels">Remodels</button>
     </div>
-    <div class="grid-port">
-      <figure class="work reveal" data-cat="custom-homes" data-title="Custom Remodel on the Eagle River"><img src="assets/portfolio/DJI_20250929145856_0100_D.jpg" alt="Custom Remodel on the Eagle River" loading="lazy"><figcaption><small>Custom Homes</small><h3>Custom Remodel on the Eagle River</h3></figcaption></figure>
-      <figure class="work reveal" data-cat="custom-homes" data-title="Luxury Mountain Residence"><img src="assets/portfolio/2B9A8998.jpg" alt="Luxury Mountain Residence" loading="lazy"><figcaption><small>Custom Homes</small><h3>Luxury Mountain Residence</h3></figcaption></figure>
-      <figure class="work reveal" data-cat="custom-homes" data-title="Frost Creek Custom Home"><img src="assets/portfolio/B-Berry-Frost-Creek-09-14-23-Dusk-Exterior-One-point-Web-1.jpg" alt="Frost Creek Custom Home" loading="lazy"><figcaption><small>Custom Homes</small><h3>Frost Creek Custom Home</h3></figcaption></figure>
-      <figure class="work reveal" data-cat="remodels" data-title="Bachelor Gulch Remodel"><img src="assets/portfolio/MAINKITCHEN.jpg" alt="Bachelor Gulch Remodel" loading="lazy"><figcaption><small>Remodels</small><h3>Bachelor Gulch Remodel</h3></figcaption></figure>
-      <figure class="work reveal" data-cat="commercial" data-title="Ascent Vascular Specialists and Vein Center"><img src="assets/portfolio/MAINENTRANCEDESKLIGHTER.jpg" alt="Ascent Vascular Specialists and Vein Center" loading="lazy"><figcaption><small>Commercial</small><h3>Ascent Vascular Specialists and Vein Center</h3></figcaption></figure>
-      <figure class="work reveal" data-cat="custom-homes" data-title="Eagle Ranch Custom Home"><img src="assets/portfolio/2B9A2439.jpg" alt="Eagle Ranch Custom Home" loading="lazy"><figcaption><small>Custom Homes</small><h3>Eagle Ranch Custom Home</h3></figcaption></figure>
-      <figure class="work reveal" data-cat="remodels" data-title="Bachelor Gulch Remodel"><img src="assets/portfolio/FRONTDRONE2-1.jpg" alt="Bachelor Gulch Remodel" loading="lazy"><figcaption><small>Remodels</small><h3>Bachelor Gulch Remodel</h3></figcaption></figure>
-      <figure class="work reveal" data-cat="remodels" data-title="Cordillera Remodel"><img src="assets/portfolio/Cordillera-KITCHEN2-1.jpg" alt="Cordillera Remodel" loading="lazy"><figcaption><small>Remodels</small><h3>Cordillera Remodel</h3></figcaption></figure>
-      <figure class="work reveal" data-cat="custom-homes" data-title="Eagle Ranch Spec Home"><img src="assets/portfolio/Eagle-Ranch-Spec-Home-1.jpg" alt="Eagle Ranch Spec Home" loading="lazy"><figcaption><small>Custom Homes</small><h3>Eagle Ranch Spec Home</h3></figcaption></figure>
-      <figure class="work reveal" data-cat="commercial" data-title="Welk Resorts - Breckenridge"><img src="assets/portfolio/welk-resorts-the-ranahan.jpg" alt="Welk Resorts - Breckenridge" loading="lazy"><figcaption><small>Commercial</small><h3>Welk Resorts - Breckenridge</h3></figcaption></figure>
-      <figure class="work reveal" data-cat="commercial" data-title="Grand Timber Lodge Renovation"><img src="assets/portfolio/grand-timber-lodge-2400.jpg" alt="Grand Timber Lodge Renovation" loading="lazy"><figcaption><small>Commercial</small><h3>Grand Timber Lodge Renovation</h3></figcaption></figure>
-    </div>
+    <div class="grid-port" id="grid-port"></div>
   </div>
 </section>
 
 <div class="lightbox"><button aria-label="Close">×</button><img alt=""></div>
 
+<script src="cms-config.js"></script>
 <script src="projects.js"></script>
+<script src="cms.js"></script>
 <script src="components.js"></script>
+<script>
+CMS.ready.then(() => {
+  const CATS = { "custom-homes": "Custom Homes", remodels: "Remodels", commercial: "Commercial" };
+  document.getElementById("grid-port").innerHTML = PROJECTS.map(p => `<figure class="work reveal" data-cat="${p.cat}" data-title="${p.title}"><img src="${p.thumb || p.images[0]}" alt="${p.title}" loading="lazy"><figcaption><small>${CATS[p.cat] || "Project"}</small><h3>${p.title}</h3></figcaption></figure>`).join("");
+});
+</script>
 <script src="main.js"></script>
 </body>
 </html>

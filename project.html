@@ -14,10 +14,12 @@
 
 <div class="lightbox"><button aria-label="Close">×</button><img alt=""></div>
 
+<script src="cms-config.js"></script>
 <script src="projects.js"></script>
+<script src="cms.js"></script>
 <script src="components.js"></script>
 <script>
-(() => {
+CMS.ready.then(() => {
   const CATS = { "custom-homes": "Custom Homes", remodels: "Remodels", commercial: "Commercial" };
   const slug = new URLSearchParams(location.search).get("p");
   let idx = PROJECTS.findIndex(p => p.slug === slug);
@@ -57,16 +59,16 @@
     </div>
   </section>
   <section class="cta"><div class="wrap"><h2 class="h2">Have a project in mind?</h2><p>Let’s build something exceptional together.</p><a class="btn btn-primary" href="contact.html">Get in touch</a></div></section>`;
-})();
+});
 </script>
 <script src="main.js"></script>
 <script>
-(() => {
+CMS.ready.then(() => {
   const lb = $(".lightbox");
   $$(".gallery img, .project-hero .bg img").forEach(i => { i.style.cursor = "zoom-in"; i.addEventListener("click", () => { $("img", lb).src = i.src; lb.classList.add("open"); }); });
   lb.addEventListener("click", e => { if (e.target !== $("img", lb)) lb.classList.remove("open"); });
   addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
-})();
+});
 </script>
 </body>
 </html>

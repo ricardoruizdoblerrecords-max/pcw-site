@@ -12,6 +12,8 @@ $(".menu-btn").addEventListener("click", () => {
 });
 $$(".nav a").forEach(a => a.addEventListener("click", () => header.classList.remove("menu-open")));
 
+(window.CMS ? CMS.ready : Promise.resolve()).then(() => {
+
 // Scroll reveal
 const io = new IntersectionObserver(entries => {
   entries.forEach(e => {
@@ -56,3 +58,5 @@ if (filters.length) {
   }));
   works.forEach((w, i) => { w.tabIndex = 0; w.setAttribute("role", "link"); const go = () => { location.href = "project.html?p=" + PROJECTS[i].slug; }; w.addEventListener("click", go); w.addEventListener("keydown", e => { if (e.key === "Enter") go(); }); });
 }
+
+});

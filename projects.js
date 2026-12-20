@@ -2,6 +2,7 @@ const PROJECTS = [
   {
     "id": 4722,
     "slug": "custom-remodel-on-the-eagle-river",
+    "thumb": "assets/portfolio/DJI_20250929145856_0100_D.jpg",
     "title": "Custom Remodel on the Eagle River",
     "cat": "custom-homes",
     "images": [
@@ -38,6 +39,7 @@ const PROJECTS = [
   {
     "id": 4657,
     "slug": "luxury-mountain-residence",
+    "thumb": "assets/portfolio/2B9A8998.jpg",
     "title": "Luxury Mountain Residence",
     "cat": "custom-homes",
     "images": [
@@ -77,6 +79,7 @@ const PROJECTS = [
   {
     "id": 4498,
     "slug": "frost-creek-custom-home",
+    "thumb": "assets/portfolio/B-Berry-Frost-Creek-09-14-23-Dusk-Exterior-One-point-Web-1.jpg",
     "title": "Frost Creek Custom Home",
     "cat": "custom-homes",
     "images": [
@@ -113,6 +116,7 @@ const PROJECTS = [
   {
     "id": 4488,
     "slug": "bachelor-gulch-remodel-2",
+    "thumb": "assets/portfolio/MAINKITCHEN.jpg",
     "title": "Bachelor Gulch Remodel",
     "cat": "remodels",
     "images": [
@@ -144,6 +148,7 @@ const PROJECTS = [
   {
     "id": 4476,
     "slug": "ascent-vascular-specialists-and-vein-center",
+    "thumb": "assets/portfolio/MAINENTRANCEDESKLIGHTER.jpg",
     "title": "Ascent Vascular Specialists and Vein Center",
     "cat": "commercial",
     "images": [
@@ -174,6 +179,7 @@ const PROJECTS = [
   {
     "id": 4456,
     "slug": "eagle-ranch-custom-home",
+    "thumb": "assets/portfolio/2B9A2439.jpg",
     "title": "Eagle Ranch Custom Home",
     "cat": "custom-homes",
     "images": [
@@ -205,6 +211,7 @@ const PROJECTS = [
   {
     "id": 4385,
     "slug": "bachelor-gulch-remodel",
+    "thumb": "assets/portfolio/FRONTDRONE2-1.jpg",
     "title": "Bachelor Gulch Remodel",
     "cat": "remodels",
     "images": [
@@ -239,6 +246,7 @@ const PROJECTS = [
   {
     "id": 1223,
     "slug": "cordillera-remodel",
+    "thumb": "assets/portfolio/Cordillera-KITCHEN2-1.jpg",
     "title": "Cordillera Remodel",
     "cat": "remodels",
     "images": [
@@ -271,6 +279,7 @@ const PROJECTS = [
   {
     "id": 1225,
     "slug": "eagle-ranch-spec-home",
+    "thumb": "assets/portfolio/Eagle-Ranch-Spec-Home-1.jpg",
     "title": "Eagle Ranch Spec Home",
     "cat": "custom-homes",
     "images": [
@@ -303,6 +312,7 @@ const PROJECTS = [
   {
     "id": 4534,
     "slug": "welk-resorts-breckenridge",
+    "thumb": "assets/portfolio/welk-resorts-the-ranahan.jpg",
     "title": "Welk Resorts – Breckenridge",
     "cat": "commercial",
     "images": [
@@ -328,6 +338,7 @@ const PROJECTS = [
   {
     "id": 4373,
     "slug": "grand-timber-lodge-renovation",
+    "thumb": "assets/portfolio/grand-timber-lodge-2400.jpg",
     "title": "Grand Timber Lodge Renovation",
     "cat": "commercial",
     "images": [
