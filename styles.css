@@ -474,3 +474,12 @@ a.pill:hover { background: rgba(255,255,255,.28); transform: translateY(-3px); }
   .posts:has(.post:hover) .post:not(:hover), .grid-port:has(.work:hover) .work:not(:hover) { opacity: .5; filter: saturate(.6) blur(.5px); transform: scale(.97); }
   .posts .post:hover, .grid-port .work:hover { transform: scale(1.08); z-index: 5; box-shadow: 0 40px 90px rgba(18, 37, 26, .35); }
 }
+
+/* Hero: same design, but show more of each photo (less crop, gentler zoom) */
+.hero { min-height: clamp(640px, 54vw, 100svh); }
+.slide img { transform: scale(1); }
+@keyframes slowzoom { from { transform: scale(1); } to { transform: scale(1.04); } }
+@media (max-width: 760px) {
+  .hero { min-height: 100svh; }
+  .slide img { object-position: 50% 40%; }
+}
