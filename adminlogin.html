@@ -5,8 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Admin | Precision Construction West</title>
-<link rel="icon" href="assets/logo.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/GoogleSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://lnbacwuvxednqswcplpr.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <style>
 body.adm { background: #eef2ea; color: #14231a; min-height: 100vh; padding: 0; }
@@ -146,26 +151,52 @@ $("#login-form").addEventListener("submit", async e => {
 $("#logout").addEventListener("click", async () => { await sb.auth.signOut(); location.reload(); });
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) go(b.dataset.t); });
 
-async function enter() {
-  $("#login").hidden = true; $("#app").hidden = false;
-  await refresh();
-  go("requests");
-}
-async function refresh() {
-  const [p, pr, r, tm, st] = await Promise.all([
-    sb.from("posts").select("*"), sb.from("projects").select("*"),
-    sb.from("requests").select("*").order("created_at", { ascending: false }),
-    sb.from("team_members").select("*").order("sort"), sb.from("site_settings").select("*").eq("key", "hero")
-  ]);
-  dbTeam = tm.data || []; dbHero = (st.data && st.data[0]) ? st.data[0].value : null;
-  if (p.error || pr.error || r.error) toast("Could not load data. Did you run supabase-setup.sql?", true);
-  dbPosts = p.data || []; dbProjects = pr.data || []; requests = r.data || [];
+let dataReady = Promise.resolve(), inDetail = false;
+const updateBadge = () => {
   const unread = requests.filter(x => !x.read).length;
   $("#req-badge").hidden = !unread; $("#req-badge").textContent = unread;
+  document.title = (unread ? `(${unread}) ` : "") + "Admin | Precision Construction West";
+};
+async function refreshRequests() {
+  const r = await sb.from("requests").select("*").order("created_at", { ascending: false });
+  if (r.error) return false;
+  requests = r.data || []; updateBadge(); return true;
 }
-function go(t) {
-  tab = t;
+async function enter() {
+  $("#login").hidden = true; $("#app").hidden = false;
+  dataReady = refresh();
+  await refreshRequests();
+  go("requests");
+  startLive();
+}
+async function refresh() {
+  const [p, pr, tm, st] = await Promise.all([
+    sb.from("posts").select("*"), sb.from("projects").select("*"),
+    sb.from("team_members").select("*").order("sort"), sb.from("site_settings").select("*").eq("key", "hero"), refreshRequests()
+  ]);
+  if (p.error || pr.error) toast("Could not load data. Did you run supabase-setup.sql?", true);
+  dbPosts = p.data || []; dbProjects = pr.data || [];
+  dbTeam = tm.data || []; dbHero = (st.data && st.data[0]) ? st.data[0].value : null;
+}
+// Live updates: Supabase Realtime plus a light polling fallback.
+let liveStarted = false, lastKnown = 0;
+function startLive() {
+  if (liveStarted) return; liveStarted = true;
+  const onNew = async () => {
+    const before = new Set(requests.map(r => r.id));
+    if (!(await refreshRequests())) return;
+    const fresh = requests.filter(r => !before.has(r.id));
+    if (fresh.length) toast(`New request from ${fresh[0].name}`);
+    if (tab === "requests" && !inDetail) viewRequests();
+  };
+  sb.channel("requests-live").on("postgres_changes", { event: "*", schema: "public", table: "requests" }, onNew).subscribe();
+  setInterval(() => { if (!document.hidden) onNew(); }, 20000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) onNew(); });
+}
+async function go(t) {
+  tab = t; inDetail = false;
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  if (t !== "requests") { $("#view").innerHTML = `<div class="a-card empty">Loading…</div>`; await dataReady; if (tab !== t) return; }
   ({ requests: viewRequests, blog: viewBlog, projects: viewProjects, team: viewTeam, hero: viewHero, settings: viewSettings })[t]();
   scrollTo(0, 0);
 }
@@ -214,14 +245,15 @@ function viewRequests() {
     const id = card.dataset.id, b = e.target.closest("[data-a]");
     if (b && b.dataset.a === "del") {
       if (!confirm("Delete this request?")) return;
-      await sb.from("requests").delete().eq("id", id); await refresh(); return viewRequests();
+      await sb.from("requests").delete().eq("id", id); await refreshRequests(); return viewRequests();
     }
     openRequest(id);
   };
 }
 async function openRequest(id) {
   const r = requests.find(x => x.id === id); if (!r) return;
-  if (!r.read) { await sb.from("requests").update({ read: true }).eq("id", id); r.read = true; await refresh(); }
+  if (!r.read) { r.read = true; updateBadge(); sb.from("requests").update({ read: true }).eq("id", id); }
+  inDetail = true;
   const subj = encodeURIComponent("Re: your request to Precision Construction West");
   $("#view").onclick = null;
   $("#view").innerHTML = `<div class="a-head"><h2>Request from ${esc(r.name)}</h2><button class="a-btn ghost" id="back">← Back</button></div>
@@ -237,9 +269,9 @@ async function openRequest(id) {
     <div class="a-row"><a class="a-btn" href="mailto:${esc(r.email)}?subject=${subj}" style="text-decoration:none">Reply by email</a>
       <button class="a-btn ghost" id="unread">Mark unread</button><button class="a-btn danger" id="del">Delete</button></div>
   </div>`;
-  $("#back").onclick = viewRequests;
-  $("#unread").onclick = async () => { await sb.from("requests").update({ read: false }).eq("id", id); await refresh(); viewRequests(); };
-  $("#del").onclick = async () => { if (!confirm("Delete this request?")) return; await sb.from("requests").delete().eq("id", id); await refresh(); viewRequests(); };
+  $("#back").onclick = () => { inDetail = false; viewRequests(); };
+  $("#unread").onclick = async () => { await sb.from("requests").update({ read: false }).eq("id", id); await refreshRequests(); inDetail = false; viewRequests(); };
+  $("#del").onclick = async () => { if (!confirm("Delete this request?")) return; await sb.from("requests").delete().eq("id", id); await refreshRequests(); inDetail = false; viewRequests(); };
 }
 
 // ---------- settings (password & users) ----------

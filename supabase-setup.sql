@@ -127,3 +127,6 @@ begin
 end $$;
 revoke all on function admin_list_users(), admin_create_user(text, text), admin_delete_user(uuid) from public, anon;
 grant execute on function admin_list_users(), admin_create_user(text, text), admin_delete_user(uuid) to authenticated;
+
+-- Realtime for the admin panel
+alter publication supabase_realtime add table public.requests;

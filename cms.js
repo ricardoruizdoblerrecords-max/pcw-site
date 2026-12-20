@@ -38,18 +38,24 @@ const CMS = (() => {
     box.innerHTML = slides.map(s => `<div class="slide"><img src="${e(s.src)}" alt="${e(s.alt || "PCW project")}"></div>`).join("");
   };
 
-  const ready = !enabled ? Promise.resolve() : Promise.race([
-    Promise.all([load("posts"), load("projects"), load("team_members"), load("site_settings")]).then(([posts, projects, team, settings]) => {
-      renderTeam(team);
-      const hero = settings.find(x => x.key === "hero");
-      if (hero) renderHero(hero.value);
-      if (typeof POSTS !== "undefined") mergeInto(POSTS, posts, normPost, (a, b) => (b.date || "").localeCompare(a.date || ""));
-      if (typeof PROJECTS !== "undefined") {
-        mergeInto(PROJECTS, projects, normProject, null, true);
-      }
-    }),
-    new Promise(res => setTimeout(res, 3500))
-  ]);
+  const apply = ([posts, projects, team, settings]) => {
+    renderTeam(team);
+    const hero = settings.find(x => x.key === "hero");
+    if (hero) renderHero(hero.value);
+    if (typeof POSTS !== "undefined") mergeInto(POSTS, posts, normPost, (a, b) => (b.date || "").localeCompare(a.date || ""));
+    if (typeof PROJECTS !== "undefined") mergeInto(PROJECTS, projects, normProject, null, true);
+  };
+  const KEY = "pcw-cms-v1";
+  const fetchAll = () => Promise.all([load("posts"), load("projects"), load("team_members"), load("site_settings")]).then(d => {
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {}
+    return d;
+  });
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(KEY)); } catch {}
+  // With a cached copy the page renders instantly and refreshes the cache in the background.
+  const ready = !enabled ? Promise.resolve()
+    : cached ? (fetchAll(), Promise.resolve().then(() => apply(cached)))
+    : Promise.race([fetchAll().then(apply), new Promise(res => setTimeout(res, 2000))]);
 
   const submitRequest = async data => {
     if (!enabled) throw new Error("not-configured");
