@@ -23,8 +23,26 @@ const CMS = (() => {
     images: r.images || [], features: r.features || [], summary: r.summary || []
   });
 
+  const e = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const renderTeam = rows => {
+    const grid = document.querySelector(".team-grid");
+    if (!grid || !rows.length) return;
+    grid.innerHTML = rows.filter(r => r.published !== false).sort((a, b) => a.sort - b.sort).map(r => `
+      <article class="member reveal"><div class="portrait${/logo\.png$/.test(r.photo || "") || !r.photo ? " logo-ph" : ""}"><img src="${e(r.photo || "assets/logo.png")}" alt="${e(r.name)}" loading="lazy" decoding="async"></div>
+        <h3>${e(r.name)}</h3><span class="role">${e(r.role)}</span>
+        <p class="bio">${e(r.bio)}</p></article>`).join("");
+  };
+  const renderHero = slides => {
+    const box = document.querySelector(".hero .slides");
+    if (!box || !Array.isArray(slides) || !slides.length) return;
+    box.innerHTML = slides.map(s => `<div class="slide"><img src="${e(s.src)}" alt="${e(s.alt || "PCW project")}"></div>`).join("");
+  };
+
   const ready = !enabled ? Promise.resolve() : Promise.race([
-    Promise.all([load("posts"), load("projects")]).then(([posts, projects]) => {
+    Promise.all([load("posts"), load("projects"), load("team_members"), load("site_settings")]).then(([posts, projects, team, settings]) => {
+      renderTeam(team);
+      const hero = settings.find(x => x.key === "hero");
+      if (hero) renderHero(hero.value);
       if (typeof POSTS !== "undefined") mergeInto(POSTS, posts, normPost, (a, b) => (b.date || "").localeCompare(a.date || ""));
       if (typeof PROJECTS !== "undefined") {
         mergeInto(PROJECTS, projects, normProject, null, true);

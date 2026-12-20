@@ -65,3 +65,35 @@ create policy "public read media" on storage.objects for select using (bucket_id
 create policy "admin upload media" on storage.objects for insert to authenticated with check (bucket_id = 'media');
 create policy "admin update media" on storage.objects for update to authenticated using (bucket_id = 'media');
 create policy "admin delete media" on storage.objects for delete to authenticated using (bucket_id = 'media');
+
+-- ===== Team members & site settings =====
+create table if not exists team_members (
+  id uuid primary key default gen_random_uuid(),
+  name text not null, role text, bio text, photo text,
+  sort int not null default 0, published boolean not null default true,
+  created_at timestamptz default now()
+);
+create table if not exists site_settings (key text primary key, value jsonb not null);
+alter table team_members enable row level security;
+alter table site_settings enable row level security;
+drop policy if exists "team public read" on team_members;
+drop policy if exists "team admin all" on team_members;
+drop policy if exists "settings public read" on site_settings;
+drop policy if exists "settings admin all" on site_settings;
+create policy "team public read" on team_members for select using (true);
+create policy "team admin all" on team_members for all to authenticated using (true) with check (true);
+create policy "settings public read" on site_settings for select using (true);
+create policy "settings admin all" on site_settings for all to authenticated using (true) with check (true);
+insert into team_members (name, role, bio, photo, sort)
+select * from (values
+  ('Todd Morrison', 'Principal Owner', 'With over 30 years of construction experience in the Vail Valley, Todd Morrison has built PCW into an industry leader known for taking on projects of all sizes, from complex mountain structures to expansive data centers. His hands-on leadership and commitment to quality have earned PCW a strong reputation for excellence. Outside work, Todd enjoys time with his family—Tyler, Scarlett, and Lexi—and his passions for boating, skiing, and live music.', 'assets/team/todd.jpg', 0),
+  ('Jose “Chewy” Rojas Lopez', 'President', 'Chewy Rojas, President of PCW, has been a Vail Valley fixture since 2006. Known for his management skills and integrity, Chewy leads with a commitment to quality and reliability, earning respect from his team, clients, and subcontractors alike. He is a dedicated family man to his wife, Iris, and their three children, Dolce, Little Chewy, and Marcos. Chewy''s leadership and work ethic continue to drive PCW''s success.', 'assets/team/chewy.jpg', 1),
+  ('Julio Ruiz', 'Senior Labor Foreman', 'Since joining PCW in 2017, Julio Ruiz has become known for his meticulous craftsmanship and leadership on job sites. His dedication to quality and eagerness to learn make him a valuable asset to PCW. Outside of work, Julio enjoys traveling with his wife, Martha, and is committed to continuous growth in his field.', 'assets/team/julio.jpg', 2),
+  ('Dana Hedrick', 'Office Manager & Assistant Project Manager', 'Dana Hedrick, a Vail Valley native and Colorado State University graduate, is PCW''s dedicated Office Manager. Known for her efficiency and "get-it-done" attitude, Dana ensures smooth operations at PCW. She is a proud dog mom to Mack and Tank and is an essential member of the team, known for her multitasking skills and unwavering commitment.', 'assets/team/dana.jpg', 3),
+  ('Tom Bogard', 'Project Supervisor', 'With five years at PCW and over 12 years in manufacturing, Tom Bogard brings a sharp eye for quality and detail to his role as Project Supervisor. A former business owner and high school coach, Tom values the supportive, family-like environment at PCW. In his free time, he enjoys hiking, biking, and spending time with his family.', 'assets/team/tom.jpg', 4),
+  ('John Boles', 'Project Supervisor', 'John Boles brings over 40 years of high-end construction experience, including 35 years running Boles Construction. With his impressive background, John has been an important part of PCW for three years. Outside work, he enjoys Colorado''s outdoors, camping, hiking, and spending time with his grandchildren.', 'assets/team/john.jpg', 5),
+  ('Tanner Williams', 'Assistant Project Supervisor', 'Tanner Williams joined PCW as an Assistant Supervisor, bringing experience from growing up in construction and an Economics degree. He values PCW''s teamwork and family atmosphere. An outdoor enthusiast, Tanner enjoys dirt biking, camping, music, and time with his dog. His diverse skills and dedication are valuable assets to PCW.', 'assets/team/tanner.jpg', 6),
+  ('Rory O''Halloran', 'Project Manager', 'A construction veteran since 1969, Rory O''Halloran brings unmatched expertise to his role as Foreman at PCW. Known for his precise project timelines and excellent communication, Rory is a respected leader on job sites. He lives in New Castle with his wife, Vicki, and enjoys hunting, skiing, and spending time with his family.', 'assets/logo.png', 7),
+  ('Tracy Hoff', 'Controller', 'With 19 years at PCW, Tracy Hoff is an integral part of our team, bringing over 30 years of financial management experience and an MBA to her role. Known for her expertise in forecasting and cash management, Tracy ensures smooth project operations from budgeting to final financial closeout. Outside of work, she and her husband enjoy travel, camping, boating, and have even built three homes in the Vail Valley as their own general contractors. Tracy is a valued member of the PCW team.', 'assets/logo.png', 8)
+) as v(name, role, bio, photo, sort)
+where not exists (select 1 from team_members);
