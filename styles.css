@@ -467,3 +467,10 @@ a.pill:hover { background: rgba(255,255,255,.28); transform: translateY(-3px); }
 .post .more { font-size: 14px; }
 .post .more svg { width: 16px; height: 16px; flex: 0 0 16px; transition: transform .35s var(--ease); }
 .post:hover .more svg { transform: translateX(4px); }
+
+/* Spotlight on blog + portfolio */
+@media (hover: hover) {
+  .posts .post, .grid-port .work { position: relative; transition: transform .6s var(--ease), box-shadow .6s var(--ease), opacity .5s, filter .5s; }
+  .posts:has(.post:hover) .post:not(:hover), .grid-port:has(.work:hover) .work:not(:hover) { opacity: .5; filter: saturate(.6) blur(.5px); transform: scale(.97); }
+  .posts .post:hover, .grid-port .work:hover { transform: scale(1.08); z-index: 5; box-shadow: 0 40px 90px rgba(18, 37, 26, .35); }
+}
