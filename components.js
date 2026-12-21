@@ -54,6 +54,6 @@ document.body.insertAdjacentHTML("beforeend", `
   const s = document.createElement("script");
   s.src = "https://rt.chat-dock.com/widget.js";
   s.async = true;
-  s.dataset.workspaceKey = "w_pcw_demo_01";
+  s.dataset.workspaceKey = "w_precisioncon_live_532000b3";
   document.body.appendChild(s);
 })();
