@@ -48,3 +48,12 @@ document.body.insertAdjacentHTML("beforeend", `
   </div>
   <div class="footer-bottom"><span>© Copyright ${new Date().getFullYear()} Precision Construction West</span></div>
 </div></footer>`);
+
+// Chat widget (public pages only)
+(function () {
+  const s = document.createElement("script");
+  s.src = "https://rt.chat-dock.com/widget.js";
+  s.async = true;
+  s.dataset.workspaceKey = "w_pcw_demo_01";
+  document.body.appendChild(s);
+})();
